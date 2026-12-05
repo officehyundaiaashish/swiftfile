@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -4730,13 +4731,23 @@
 
         .custom-select-options,
         #video-compressor .custom-dropdown-options {
-            background: var(--surface-glass-strong) !important;
-            backdrop-filter: var(--glass-blur) !important;
-            border: 1px solid var(--border-color) !important;
+            background: #ffffff !important;
+            background-color: #ffffff !important;
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
+            opacity: 1 !important;
+            z-index: 1300 !important;
+            border: 1px solid var(--border-strong) !important;
             border-radius: 14px !important;
             box-shadow: var(--shadow-lg) !important;
             padding: 5px !important;
-            animation: dropdownFadeIn 0.6s var(--ease-calm) !important;
+            animation: dropdownFadeIn 0.25s var(--ease-calm) !important;
+        }
+
+        .dark-theme .custom-select-options,
+        .dark-theme #video-compressor .custom-dropdown-options {
+            background: #16213a !important;
+            background-color: #16213a !important;
         }
 
         .custom-select-option,
@@ -4757,8 +4768,11 @@
            SWIFT ASSISTANT — COMPLETE FLAGSHIP AI STUDIO REDESIGN
            ===================================================================== */
         #swift-assistant .assistant-inner-wrap > div:first-child {
-            background: var(--surface-glass-strong) !important;
-            backdrop-filter: blur(16px);
+            position: relative !important;
+            z-index: 50 !important;
+            background: var(--surface-color) !important;
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
             border: 1px solid var(--border-color) !important;
             border-radius: 18px !important;
             padding: 10px 14px !important;
@@ -4767,6 +4781,10 @@
             gap: 8px !important;
             max-width: 100% !important;
             box-sizing: border-box !important;
+        }
+
+        .dark-theme #swift-assistant .assistant-inner-wrap > div:first-child {
+            background: var(--surface-elevated) !important;
         }
 
         /* Prevent horizontal overflow of title + right action buttons */
@@ -5020,13 +5038,27 @@
 
         #assistant-settings-popover,
         #assistant-history-popover {
-            background: var(--surface-glass-strong) !important;
-            backdrop-filter: var(--glass-blur) !important;
+            background: #ffffff !important;
+            background-color: #ffffff !important;
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
+            opacity: 1 !important;
+            z-index: 1200 !important;
             border: 1px solid var(--border-strong) !important;
             border-radius: 22px !important;
             padding: 1.35rem !important;
-            box-shadow: var(--shadow-lg), var(--inner-highlight) !important;
-            animation: dropdownFadeIn 0.6s var(--ease-calm);
+            box-shadow: var(--shadow-lg) !important;
+            animation: dropdownFadeIn 0.25s var(--ease-calm);
+        }
+
+        .dark-theme #assistant-settings-popover,
+        .dark-theme #assistant-history-popover {
+            background: #16213a !important;
+            background-color: #16213a !important;
+        }
+
+        #conversations-list > div[style*="cursor: pointer"] {
+            background: var(--input-bg) !important;
         }
 
         /* =====================================================================
@@ -5060,11 +5092,16 @@
         .history-drawer {
             width: 420px;
             right: -420px;
-            background: var(--surface-glass-strong);
-            backdrop-filter: var(--glass-blur);
+            background: #ffffff !important;
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
             border-left: 1px solid var(--border-color);
             box-shadow: var(--shadow-lg);
             transition: right 0.9s var(--ease-calm);
+        }
+
+        .dark-theme .history-drawer {
+            background: #0f172a !important;
         }
 
         .history-drawer-header {
@@ -7627,7 +7664,7 @@
 
                                         <!-- Floating History Popover Panel -->
                                         <div id="assistant-history-popover" class="hidden"
-                                            style="position: absolute; top: 36px; right: 0; width: 280px; background: var(--surface-color); border: 1px solid var(--border-color); border-radius: 16px; padding: 1.25rem; z-index: 1000; box-shadow: var(--shadow); backdrop-filter: blur(12px); display: flex; flex-direction: column; gap: 12px; max-height: 350px; overflow-y: auto;">
+                                            style="position: absolute; top: 36px; right: 0; width: 280px; background: var(--surface-color); border: 1px solid var(--border-color); border-radius: 16px; padding: 1.25rem; z-index: 1200; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 12px; max-height: 350px; overflow-y: auto;">
                                             <div
                                                 style="font-weight: 700; font-size: 0.85rem; border-bottom: 1px solid var(--border-color); padding-bottom: 6px; display: flex; justify-content: space-between; align-items: center;">
                                                 <span>Conversations</span>
@@ -7643,7 +7680,7 @@
 
                                         <!-- Floating Popover Dropdown Panel -->
                                         <div id="assistant-settings-popover" class="hidden"
-                                            style="position: absolute; top: 36px; right: 0; width: 280px; background: var(--surface-color); border: 1px solid var(--border-color); border-radius: 16px; padding: 1.25rem; z-index: 1000; box-shadow: var(--shadow); backdrop-filter: blur(12px); display: flex; flex-direction: column; gap: 12px;">
+                                            style="position: absolute; top: 36px; right: 0; width: 280px; background: var(--surface-color); border: 1px solid var(--border-color); border-radius: 16px; padding: 1.25rem; z-index: 1200; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 12px;">
                                             <div>
                                                 <label
                                                     style="display: block; font-size: 0.75rem; font-weight: 700; color: var(--text-secondary); margin-bottom: 4px;">Model
