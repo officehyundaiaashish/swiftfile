@@ -101,27 +101,52 @@ export default async function handler(req, res) {
       return res.status(413).json({ error: 'Image is too large (max 6 MB).' });
     }
 
-    const upstream = await fetch('https://api.remove.bg/v1.0/removebg', {
+    const imgBuffer = Buffer.from(cleaned, 'base64');
+    const formData = new FormData();
+    formData.append('image_file', new Blob([imgBuffer], { type: 'image/jpeg' }), 'upload.jpg');
+    formData.append('get_file', '1');
+
+    const upstream = await fetch('https://api.removal.ai/3.0/remove', {
       method: 'POST',
       headers: {
-        'X-Api-Key': REMOVE_BG_API_KEY,
-        'Content-Type': 'application/json'
+        'Rm-Token': REMOVE_BG_API_KEY
       },
-      body: JSON.stringify({
-        image_file_b64: cleaned,
-        size: 'auto'
-      })
+      body: formData
     });
 
+    const contentType = upstream.headers.get('content-type') || '';
+
     if (!upstream.ok) {
-      const errData = await upstream.json().catch(() => ({}));
-      const msg = errData?.errors?.[0]?.title || `remove.bg API error: HTTP ${upstream.status}`;
+      const errText = await upstream.text().catch(() => '');
+      let msg = `removal.ai error: HTTP ${upstream.status}`;
+      try {
+        const errJson = JSON.parse(errText);
+        msg = errJson?.message || errJson?.error || msg;
+      } catch {
+        if (errText) msg = errText.slice(0, 140);
+      }
       return res.status(upstream.status).json({ error: msg });
+    }
+
+    if (contentType.includes('application/json')) {
+      const json = await upstream.json();
+      const outUrl = json?.url || json?.low_resolution;
+      if (outUrl) {
+        const imgRes = await fetch(outUrl);
+        if (!imgRes.ok) {
+          return res.status(502).json({ error: 'Failed to fetch processed image.' });
+        }
+        const outBuf = Buffer.from(await imgRes.arrayBuffer());
+        res.setHeader('Content-Type', 'image/png');
+        res.setHeader('Cache-Control', 'no-store');
+        return res.status(200).send(outBuf);
+      }
+      return res.status(502).json({ error: json?.message || 'Unexpected response from removal.ai.' });
     }
 
     const arrayBuffer = await upstream.arrayBuffer();
     const buffer = Buffer.from(arrayBuffer);
-    res.setHeader('Content-Type', 'image/png');
+    res.setHeader('Content-Type', contentType.startsWith('image/') ? contentType : 'image/png');
     res.setHeader('Cache-Control', 'no-store');
     return res.status(200).send(buffer);
   } catch (error) {
