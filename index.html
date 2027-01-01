@@ -6103,6 +6103,111 @@
         }
     </style>
 
+    <style id="ios-smooth-motion">
+        :root {
+            --ease-ios: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --ease-ios-out: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        @keyframes iosFadeIn {
+            from {
+                opacity: 0;
+                transform: translate3d(0, 6px, 0);
+            }
+            to {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
+        }
+
+        @keyframes iosFadeOnly {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes iosPopIn {
+            from {
+                opacity: 0;
+                transform: translate3d(0, 4px, 0) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translate3d(0, 0, 0) scale(1);
+            }
+        }
+
+        /* Smooth iOS screen transitions */
+        .tab-content.active {
+            animation: iosFadeIn 0.28s var(--ease-ios-out) both !important;
+            will-change: opacity, transform;
+        }
+
+        .preview-container:not(.hidden) {
+            animation: iosFadeOnly 0.24s var(--ease-ios) both;
+        }
+
+        /* Popovers, dropdowns & modals */
+        .custom-select-container.open .custom-select-options,
+        .custom-dropdown-options:not(.hidden) {
+            animation: iosPopIn 0.2s var(--ease-ios-out) both !important;
+            transform-origin: top center;
+        }
+
+        .idcm-crop-modal:not(.hidden) {
+            animation: iosFadeOnly 0.22s var(--ease-ios) both !important;
+        }
+
+        .idcm-crop-modal:not(.hidden) .idcm-crop-card {
+            animation: iosPopIn 0.26s var(--ease-ios-out) both !important;
+        }
+
+        .history-drawer,
+        .sidebar-backdrop {
+            transition: opacity 0.26s var(--ease-ios), transform 0.3s var(--ease-ios-out) !important;
+        }
+
+        .history-clear-dialog.open .history-clear-dialog-card {
+            animation: iosPopIn 0.24s var(--ease-ios-out) both !important;
+        }
+
+        /* Crisp iOS-style subtle press feedback */
+        .primary-btn,
+        .secondary-btn,
+        .bg-option-btn,
+        .idcm-slot-pill,
+        .idcm-layout-btn,
+        .idcm-secondary-dl,
+        .icon-btn,
+        .tab-btn {
+            transition: opacity 0.18s var(--ease-ios),
+                transform 0.18s var(--ease-ios-out),
+                background 0.2s var(--ease-ios),
+                border-color 0.2s var(--ease-ios),
+                color 0.2s var(--ease-ios),
+                box-shadow 0.2s var(--ease-ios) !important;
+        }
+
+        .primary-btn:active:not(:disabled),
+        .secondary-btn:active:not(:disabled),
+        .idcm-secondary-dl:active:not(:disabled),
+        .idcm-slot-pill:active,
+        .idcm-layout-btn:active,
+        .icon-btn:active {
+            transform: scale(0.97) !important;
+            opacity: 0.9;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .tab-content.active,
+            .preview-container:not(.hidden),
+            .custom-select-container.open .custom-select-options,
+            .idcm-crop-modal:not(.hidden),
+            .idcm-crop-modal:not(.hidden) .idcm-crop-card,
+            .history-clear-dialog.open .history-clear-dialog-card {
+                animation: none !important;
+            }
+        }
+    </style>
 </head>
 
 <body class="light-theme">
