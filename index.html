@@ -8101,100 +8101,209 @@
                             color: var(--accent-color);
                         }
 
-                        #id-card-merge .idcm-crop-modal {
+                        .idcm-crop-modal,
+                        .idcm-crop-modal * {
+                            box-sizing: border-box;
+                        }
+
+                        .idcm-crop-modal {
                             position: fixed;
                             inset: 0;
-                            z-index: 9500;
+                            z-index: 9999;
                             display: flex;
                             align-items: center;
                             justify-content: center;
-                            background: rgba(15, 23, 42, 0.58);
+                            background: rgba(15, 23, 42, 0.65);
                             backdrop-filter: blur(8px);
                             -webkit-backdrop-filter: blur(8px);
                             padding: 16px;
-                            animation: dropdownFadeIn 0.2s ease;
+                            animation: dropdownFadeIn 0.18s ease;
                         }
 
-                        #id-card-merge .idcm-crop-modal.hidden {
+                        .idcm-crop-modal.hidden {
                             display: none !important;
                         }
 
-                        #id-card-merge .idcm-crop-card {
-                            width: min(640px, 100%);
-                            max-height: 90dvh;
+                        .idcm-crop-card {
+                            width: min(720px, 100%);
+                            max-height: calc(100dvh - 32px);
                             background: var(--surface-color);
                             border: 1px solid var(--border-color);
                             border-radius: 20px;
-                            box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28);
+                            box-shadow: 0 24px 60px rgba(15, 23, 42, 0.34);
                             display: flex;
                             flex-direction: column;
                             overflow: hidden;
                         }
 
-                        #id-card-merge .idcm-crop-header {
+                        .idcm-crop-header {
                             display: flex;
                             align-items: center;
                             justify-content: space-between;
                             padding: 12px 16px;
                             border-bottom: 1px solid var(--border-color);
+                            flex-shrink: 0;
                         }
 
-                        #id-card-merge .idcm-crop-header h3 {
+                        .idcm-crop-header h3 {
                             margin: 0;
                             font-size: 0.95rem;
                             font-weight: 700;
                             color: var(--text-primary);
                         }
 
-                        #id-card-merge .idcm-crop-stage {
+                        .idcm-crop-stage {
                             position: relative;
                             width: 100%;
-                            height: min(56dvh, 420px);
-                            background: #0f172a;
+                            height: min(62dvh, 460px);
+                            background: #0b1120;
                             overflow: hidden;
+                            flex: 1 1 auto;
                         }
 
-                        #id-card-merge .idcm-crop-stage img {
+                        .idcm-crop-stage img {
                             display: block;
                             max-width: 100%;
-                            max-height: 100%;
                         }
 
-                        #id-card-merge .idcm-crop-toolbar {
+                        /* Crisp, easy-to-grab Cropper.js handles */
+                        .idcm-crop-stage .cropper-view-box {
+                            outline: 2px solid var(--accent-color) !important;
+                            outline-color: var(--accent-color) !important;
+                        }
+
+                        .idcm-crop-stage .cropper-line {
+                            background-color: var(--accent-color) !important;
+                            opacity: 0.55;
+                        }
+
+                        .idcm-crop-stage .cropper-point {
+                            width: 12px !important;
+                            height: 12px !important;
+                            background-color: #ffffff !important;
+                            border: 2.5px solid var(--accent-color) !important;
+                            border-radius: 50% !important;
+                            opacity: 1 !important;
+                            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+                        }
+
+                        .idcm-crop-stage .cropper-point.point-n,
+                        .idcm-crop-stage .cropper-point.point-s {
+                            width: 22px !important;
+                            height: 7px !important;
+                            border-radius: 4px !important;
+                            margin-left: -11px !important;
+                        }
+
+                        .idcm-crop-stage .cropper-point.point-e,
+                        .idcm-crop-stage .cropper-point.point-w {
+                            width: 7px !important;
+                            height: 22px !important;
+                            border-radius: 4px !important;
+                            margin-top: -11px !important;
+                        }
+
+                        .idcm-crop-stage .cropper-point.point-nw { left: -6px !important; top: -6px !important; }
+                        .idcm-crop-stage .cropper-point.point-ne { right: -6px !important; top: -6px !important; }
+                        .idcm-crop-stage .cropper-point.point-sw { left: -6px !important; bottom: -6px !important; }
+                        .idcm-crop-stage .cropper-point.point-se { right: -6px !important; bottom: -6px !important; width: 14px !important; height: 14px !important; }
+                        .idcm-crop-stage .cropper-point.point-n { top: -4px !important; }
+                        .idcm-crop-stage .cropper-point.point-s { bottom: -4px !important; }
+                        .idcm-crop-stage .cropper-point.point-w { left: -4px !important; }
+                        .idcm-crop-stage .cropper-point.point-e { right: -4px !important; }
+
+                        .idcm-crop-toolbar {
                             display: flex;
                             align-items: center;
                             justify-content: space-between;
                             flex-wrap: wrap;
-                            gap: 8px;
-                            padding: 10px 16px;
+                            gap: 10px;
+                            padding: 12px 16px;
                             border-top: 1px solid var(--border-color);
                             background: var(--surface-color);
+                            flex-shrink: 0;
                         }
 
-                        #id-card-merge .idcm-ratio-pills {
+                        .idcm-ratio-pills {
                             display: flex;
                             align-items: center;
                             gap: 6px;
+                            flex-wrap: nowrap;
                         }
 
-                        #id-card-merge .idcm-ratio-pills .bg-option-btn {
-                            height: 30px;
-                            padding: 0 10px;
-                            font-size: 0.74rem;
-                            font-weight: 600;
+                        .idcm-ratio-pills .bg-option-btn,
+                        .idcm-crop-actions .bg-option-btn {
+                            flex: 0 0 auto !important;
+                            height: 34px !important;
+                            padding: 0 12px !important;
+                            border-radius: 10px !important;
+                            border: 1px solid var(--border-color) !important;
+                            background: var(--input-bg) !important;
+                            color: var(--text-primary) !important;
+                            font-size: 0.78rem !important;
+                            font-weight: 600 !important;
+                            white-space: nowrap !important;
+                            display: inline-flex;
+                            align-items: center;
+                            justify-content: center;
+                            cursor: pointer;
+                            transition: var(--transition);
                         }
 
-                        #id-card-merge .idcm-crop-actions {
+                        .idcm-ratio-pills .bg-option-btn:hover,
+                        .idcm-crop-actions .bg-option-btn:hover {
+                            border-color: var(--accent-color) !important;
+                            color: var(--accent-color) !important;
+                            background: var(--accent-alpha) !important;
+                        }
+
+                        .idcm-ratio-pills .bg-option-btn.active {
+                            border-color: var(--accent-color) !important;
+                            background: var(--accent-alpha) !important;
+                            color: var(--accent-color) !important;
+                        }
+
+                        #idcm-crop-rot {
+                            width: 34px !important;
+                            padding: 0 !important;
+                        }
+
+                        .idcm-crop-actions {
                             display: flex;
                             align-items: center;
                             gap: 8px;
+                            flex-shrink: 0;
                         }
 
-                        #id-card-merge .idcm-crop-actions button {
-                            height: 34px;
-                            padding: 0 14px;
-                            font-size: 0.82rem;
-                            border-radius: 10px;
+                        .idcm-crop-actions .primary-btn {
+                            height: 34px !important;
+                            min-height: 34px !important;
+                            padding: 0 16px !important;
+                            font-size: 0.82rem !important;
+                            border-radius: 10px !important;
+                            white-space: nowrap;
+                            margin: 0 !important;
+                        }
+
+                        @media (max-width: 600px) {
+                            .idcm-crop-modal {
+                                padding: 10px;
+                            }
+
+                            .idcm-crop-stage {
+                                height: min(56dvh, 380px);
+                            }
+
+                            .idcm-crop-toolbar {
+                                padding: 10px 12px;
+                                gap: 8px;
+                            }
+
+                            .idcm-crop-actions {
+                                width: 100%;
+                                display: grid;
+                                grid-template-columns: 1fr 1fr;
+                            }
                         }
 
                         #id-card-merge .idcm-download-stack {
@@ -19594,61 +19703,92 @@ Do not include headings, numbering, or explanation. Output only the 4 raw remark
                 }
             });
 
-            // Crop Modal Logic
+            // Crop Modal Logic — mount to document.body to escape card backdrop-filter containing block
+            let activeCropRatio = NaN;
+            if (el.cropModal && el.cropModal.parentElement !== document.body) {
+                document.body.appendChild(el.cropModal);
+            }
+
+            async function bakeRotatedDataUrl(srcUrl, deg) {
+                const normDeg = ((deg % 360) + 360) % 360;
+                if (normDeg === 0) return srcUrl;
+                const img = await loadImageElement(srcUrl);
+                const swap = normDeg === 90 || normDeg === 270;
+                const canvas = document.createElement('canvas');
+                canvas.width = swap ? img.naturalHeight : img.naturalWidth;
+                canvas.height = swap ? img.naturalWidth : img.naturalHeight;
+                const ctx = canvas.getContext('2d');
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.translate(canvas.width / 2, canvas.height / 2);
+                ctx.rotate((normDeg * Math.PI) / 180);
+                ctx.drawImage(img, -img.naturalWidth / 2, -img.naturalHeight / 2);
+                return canvas.toDataURL('image/jpeg', 0.94);
+            }
+
+            function initCropperWithUrl(dataUrl) {
+                if (cropperInstance) {
+                    cropperInstance.destroy();
+                    cropperInstance = null;
+                }
+                el.cropImg.onload = () => {
+                    el.cropImg.onload = null;
+                    if (el.cropModal.classList.contains('hidden')) return;
+                    cropperInstance = new Cropper(el.cropImg, {
+                        viewMode: 2,
+                        dragMode: 'crop',
+                        aspectRatio: activeCropRatio,
+                        autoCropArea: 0.96,
+                        restore: false,
+                        guides: true,
+                        center: true,
+                        highlight: false,
+                        cropBoxMovable: true,
+                        cropBoxResizable: true,
+                        toggleDragModeOnDblclick: false,
+                        background: false,
+                        responsive: true,
+                        zoomable: false,
+                        movable: false,
+                        rotatable: false
+                    });
+                };
+                el.cropImg.src = dataUrl;
+            }
+
             function closeCropModal() {
                 if (cropperInstance) {
                     cropperInstance.destroy();
                     cropperInstance = null;
                 }
+                el.cropImg.onload = null;
                 croppingSideKey = null;
                 if (el.cropModal) el.cropModal.classList.add('hidden');
             }
 
-            function openCropModal() {
+            async function openCropModal() {
                 const targetKey = state.selected || (state.sides.front ? 'front' : (state.sides.back ? 'back' : null));
                 if (!targetKey || !state.sides[targetKey] || typeof Cropper === 'undefined') return;
                 croppingSideKey = targetKey;
+                activeCropRatio = NaN;
                 const side = state.sides[targetKey];
 
                 if (el.cropTitle) {
                     el.cropTitle.textContent = targetKey === 'front' ? 'Crop Front Side' : 'Crop Back Side';
                 }
 
-                // Reset ratio button UI to Free
                 el.cropModal.querySelectorAll('[data-idcm-ratio]').forEach(b => {
                     b.classList.toggle('active', b.getAttribute('data-idcm-ratio') === 'free');
                 });
 
-                el.cropImg.src = side.url;
                 el.cropModal.classList.remove('hidden');
 
                 if (window.lucide && typeof lucide.createIcons === 'function') {
                     lucide.createIcons({ root: el.cropModal });
                 }
 
-                if (cropperInstance) {
-                    cropperInstance.destroy();
-                    cropperInstance = null;
-                }
-
-                cropperInstance = new Cropper(el.cropImg, {
-                    viewMode: 1,
-                    dragMode: 'move',
-                    autoCropArea: 0.92,
-                    restore: false,
-                    guides: true,
-                    center: true,
-                    highlight: false,
-                    cropBoxMovable: true,
-                    cropBoxResizable: true,
-                    background: false,
-                    responsive: true,
-                    ready() {
-                        if (side.rotation) {
-                            cropperInstance.rotateTo(side.rotation);
-                        }
-                    }
-                });
+                const uprightUrl = await bakeRotatedDataUrl(side.url, side.rotation || 0);
+                initCropperWithUrl(uprightUrl);
             }
 
             if (el.cropBtn) el.cropBtn.addEventListener('click', openCropModal);
@@ -19661,17 +19801,17 @@ Do not include headings, numbering, or explanation. Output only the 4 raw remark
                 el.cropModal.querySelectorAll('[data-idcm-ratio]').forEach(btn => {
                     btn.addEventListener('click', () => {
                         el.cropModal.querySelectorAll('[data-idcm-ratio]').forEach(b => b.classList.toggle('active', b === btn));
-                        if (!cropperInstance) return;
                         const val = btn.getAttribute('data-idcm-ratio');
-                        if (val === 'free') cropperInstance.setAspectRatio(NaN);
-                        else if (val === 'id') cropperInstance.setAspectRatio(85.6 / 54);
-                        else cropperInstance.setAspectRatio(Number(val));
+                        activeCropRatio = val === 'free' ? NaN : (val === 'id' ? (85.6 / 54) : Number(val));
+                        if (cropperInstance) cropperInstance.setAspectRatio(activeCropRatio);
                     });
                 });
             }
             if (el.cropRot) {
-                el.cropRot.addEventListener('click', () => {
-                    if (cropperInstance) cropperInstance.rotate(90);
+                el.cropRot.addEventListener('click', async () => {
+                    if (!el.cropImg || !el.cropImg.src) return;
+                    const rotatedUrl = await bakeRotatedDataUrl(el.cropImg.src, 90);
+                    initCropperWithUrl(rotatedUrl);
                 });
             }
             if (el.cropApply) {
