@@ -1653,7 +1653,8 @@
         @media (max-width: 768px) {
 
             .bg-tool-layout,
-            .collage-tool-layout {
+            .collage-tool-layout,
+            .idcm-tool-layout {
                 grid-template-columns: 1fr !important;
                 gap: 1.5rem !important;
             }
@@ -3631,6 +3632,7 @@
                 'protect-pdf': 'Protect PDF',
                 'bg-remover': 'Remove BG',
                 'collage-maker': 'Collage Maker',
+                'id-card-merge': 'ID Card Merge',
                 'word-to-pdf': 'Word to PDF',
                 'scanner': 'Scanner',
                 'webpage-to-pdf': 'Webpage to PDF',
@@ -3650,6 +3652,7 @@
                 'protect-pdf': 'lock',
                 'bg-remover': 'eraser',
                 'collage-maker': 'layout',
+                'id-card-merge': 'credit-card',
                 'word-to-pdf': 'file-up',
                 'scanner': 'scan',
                 'webpage-to-pdf': 'globe',
@@ -5921,12 +5924,16 @@
 
     <main class="container">
         <!-- Mobile Search Bar (visible on mobile only) — shown on top of all tools -->
-        <div class="mobile-search-wrap" id="mobile-search-wrap">
+        <form class="mobile-search-wrap" id="mobile-search-wrap" role="search" autocomplete="off" onsubmit="return false;">
             <i data-lucide="search" class="mobile-search-icon"></i>
-            <input type="search" id="mobile-search-input" name="search-query" placeholder="Search tools…"
-                autocomplete="one-time-code" spellcheck="false" data-lpignore="true"
-                data-password-manager-ignore="true">
-            <button class="mobile-search-clear" id="mobile-search-clear" aria-label="Clear search">
+            <input type="search" id="mobile-search-input" name="tool-filter-mobile" role="searchbox"
+                placeholder="Search tools…" autocomplete="off" autocorrect="off" autocapitalize="off"
+                spellcheck="false" readonly onpointerdown="this.removeAttribute('readonly')"
+                onfocus="this.removeAttribute('readonly')"
+                onblur="if(!this.value) this.setAttribute('readonly','')"
+                data-lpignore="true" data-1p-ignore="true" data-bwignore="true"
+                data-form-type="other" data-password-manager-ignore="true">
+            <button type="button" class="mobile-search-clear" id="mobile-search-clear" aria-label="Clear search">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
                     stroke-linejoin="round">
                     <line x1="18" y1="6" x2="6" y2="18" />
@@ -5935,7 +5942,7 @@
             </button>
             <!-- Dropdown results -->
             <div class="mobile-search-dropdown" id="mobile-search-dropdown"></div>
-        </div>
+        </form>
 
         <div class="app-layout-wrapper">
             <!-- Resizable Left Sidebar Panel -->
@@ -5958,10 +5965,16 @@
                     <p>Convert your documents securely in your browser.</p>
                 </section>
 
-                <div class="sidebar-search-wrap">
+                <form class="sidebar-search-wrap" role="search" autocomplete="off" onsubmit="return false;">
                     <i data-lucide="search" class="search-icon"></i>
-                    <input type="text" id="sidebar-search-input" placeholder="Search tools..." autocomplete="off">
-                </div>
+                    <input type="search" id="sidebar-search-input" name="tool-filter-desktop" role="searchbox"
+                        placeholder="Search tools..." autocomplete="off" autocorrect="off" autocapitalize="off"
+                        spellcheck="false" readonly onpointerdown="this.removeAttribute('readonly')"
+                        onfocus="this.removeAttribute('readonly')"
+                        onblur="if(!this.value) this.setAttribute('readonly','')"
+                        data-lpignore="true" data-1p-ignore="true" data-bwignore="true"
+                        data-form-type="other" data-password-manager-ignore="true">
+                </form>
 
                 <div class="converter-tabs">
                     <button class="tab-btn active" data-tab="swift-assistant" onclick="switchTab('swift-assistant')">
@@ -5999,6 +6012,9 @@
                     </button>
                     <button class="tab-btn" data-tab="collage-maker" onclick="switchTab('collage-maker')">
                         <i data-lucide="layout"></i> Collage Maker
+                    </button>
+                    <button class="tab-btn" data-tab="id-card-merge" onclick="switchTab('id-card-merge')">
+                        <i data-lucide="credit-card"></i> ID Card Merge
                     </button>
                     <button class="tab-btn" data-tab="word-to-pdf" onclick="switchTab('word-to-pdf')">
                         <i data-lucide="file-up"></i> Word to PDF
@@ -6539,7 +6555,8 @@
                                     please enter its password below.</p>
 
                                 <input type="password" id="pdf-password" class="password-input"
-                                    placeholder="Enter password...">
+                                    placeholder="Enter password..." autocomplete="new-password"
+                                    data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
 
                                 <div class="action-bar" style="margin-top: 1rem;">
                                     <button id="unlock-btn" class="primary-btn btn-download-success"
@@ -6600,13 +6617,16 @@
 
                                 <div id="current-password-group" class="hidden">
                                     <input type="password" id="current-protect-password" class="password-input"
-                                        placeholder="Enter current password...">
+                                        placeholder="Enter current password..." autocomplete="new-password"
+                                        data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
                                 </div>
 
                                 <input type="password" id="protect-password" class="password-input"
-                                    placeholder="Set new password...">
+                                    placeholder="Set new password..." autocomplete="new-password"
+                                    data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
                                 <input type="password" id="protect-confirm-password" class="password-input"
-                                    placeholder="Confirm new password...">
+                                    placeholder="Confirm new password..." autocomplete="new-password"
+                                    data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
 
                                 <div class="action-bar" style="margin-top: 1rem;">
                                     <button id="protect-btn" class="primary-btn btn-download-success"
@@ -7612,6 +7632,454 @@
                         </div>
                     </div>
 
+                    <!-- ID Card Merge Section -->
+                    <style id="idcm-styles">
+                        #id-card-merge .idcm-upload-grid {
+                            display: grid;
+                            grid-template-columns: repeat(2, minmax(0, 1fr));
+                            gap: 1.25rem;
+                            width: 100%;
+                        }
+
+                        #id-card-merge .idcm-drop-slot {
+                            padding: 2.5rem 1.5rem;
+                            min-height: 220px;
+                            display: flex;
+                            flex-direction: column;
+                            align-items: center;
+                            justify-content: center;
+                            text-align: center;
+                            position: relative;
+                            cursor: pointer;
+                            transition: var(--transition);
+                        }
+
+                        #id-card-merge .idcm-drop-slot.drag-over {
+                            border-color: var(--accent-color);
+                            background: var(--accent-alpha);
+                            transform: translateY(-2px);
+                        }
+
+                        #id-card-merge .idcm-tool-layout {
+                            display: grid;
+                            grid-template-columns: 1fr 300px;
+                            gap: 1.75rem;
+                            margin-top: 1rem;
+                            align-items: start;
+                        }
+
+                        #id-card-merge .idcm-stage-box {
+                            background: var(--input-bg);
+                            border: 1px solid var(--border-color);
+                            border-radius: 18px;
+                            min-height: 540px;
+                            padding: 24px;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            position: relative;
+                            overflow: hidden;
+                            user-select: none;
+                            touch-action: none;
+                        }
+
+                        #id-card-merge .idcm-page-sheet {
+                            position: relative;
+                            background: #ffffff;
+                            box-shadow: 0 18px 45px rgba(15, 23, 42, 0.14), 0 2px 8px rgba(15, 23, 42, 0.06);
+                            border-radius: 3px;
+                            overflow: hidden;
+                            transition: box-shadow 0.25s ease;
+                        }
+
+                        .dark-theme #id-card-merge .idcm-page-sheet {
+                            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+                        }
+
+                        #id-card-merge .idcm-card-item {
+                            position: absolute;
+                            transform-origin: center center;
+                            cursor: grab;
+                            touch-action: none;
+                            box-sizing: border-box;
+                            border-radius: 2px;
+                            transition: box-shadow 0.15s ease;
+                        }
+
+                        #id-card-merge .idcm-card-item:active {
+                            cursor: grabbing;
+                        }
+
+                        #id-card-merge .idcm-card-item img {
+                            width: 100%;
+                            height: 100%;
+                            display: block;
+                            object-fit: fill;
+                            pointer-events: none;
+                            user-select: none;
+                            -webkit-user-drag: none;
+                        }
+
+                        #id-card-merge .idcm-card-item.selected {
+                            outline: 2px solid var(--accent-color);
+                            outline-offset: 1px;
+                            z-index: 5;
+                            box-shadow: 0 6px 20px rgba(59, 99, 246, 0.18);
+                        }
+
+                        #id-card-merge .idcm-handle {
+                            position: absolute;
+                            width: 13px;
+                            height: 13px;
+                            background: #ffffff;
+                            border: 2.5px solid var(--accent-color);
+                            border-radius: 50%;
+                            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.22);
+                            display: none;
+                            z-index: 10;
+                            touch-action: none;
+                        }
+
+                        #id-card-merge .idcm-card-item.selected .idcm-handle {
+                            display: block;
+                        }
+
+                        #id-card-merge .idcm-handle[data-corner="nw"] { top: -7px; left: -7px; cursor: nwse-resize; }
+                        #id-card-merge .idcm-handle[data-corner="ne"] { top: -7px; right: -7px; cursor: nesw-resize; }
+                        #id-card-merge .idcm-handle[data-corner="sw"] { bottom: -7px; left: -7px; cursor: nesw-resize; }
+                        #id-card-merge .idcm-handle[data-corner="se"] { bottom: -7px; right: -7px; cursor: nwse-resize; }
+
+                        #id-card-merge .idcm-empty-slot {
+                            position: absolute;
+                            border: 1.5px dashed rgba(100, 116, 139, 0.38);
+                            border-radius: 8px;
+                            display: flex;
+                            flex-direction: column;
+                            align-items: center;
+                            justify-content: center;
+                            gap: 6px;
+                            color: #64748b;
+                            font-size: 0.78rem;
+                            font-weight: 600;
+                            cursor: pointer;
+                            background: rgba(241, 245, 251, 0.55);
+                            transition: all 0.2s ease;
+                        }
+
+                        #id-card-merge .idcm-empty-slot:hover {
+                            border-color: var(--accent-color);
+                            color: var(--accent-color);
+                            background: rgba(59, 99, 246, 0.06);
+                        }
+
+                        #id-card-merge .idcm-snap-line {
+                            position: absolute;
+                            background: var(--accent-color);
+                            opacity: 0;
+                            pointer-events: none;
+                            z-index: 20;
+                            transition: opacity 0.12s ease;
+                        }
+
+                        #id-card-merge .idcm-snap-line.visible {
+                            opacity: 0.55;
+                        }
+
+                        #id-card-merge .idcm-snap-line.v {
+                            top: 0;
+                            bottom: 0;
+                            left: 50%;
+                            width: 1px;
+                            transform: translateX(-0.5px);
+                        }
+
+                        #id-card-merge .idcm-snap-line.h {
+                            left: 0;
+                            right: 0;
+                            top: 50%;
+                            height: 1px;
+                            transform: translateY(-0.5px);
+                        }
+
+                        #id-card-merge .idcm-slot-pills {
+                            display: grid;
+                            grid-template-columns: repeat(2, 1fr);
+                            gap: 8px;
+                        }
+
+                        #id-card-merge .idcm-slot-pill {
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            gap: 6px;
+                            height: 36px;
+                            padding: 0 10px;
+                            border-radius: 10px;
+                            border: 1px solid var(--border-color);
+                            background: var(--input-bg);
+                            color: var(--text-primary);
+                            font-size: 0.8rem;
+                            font-weight: 600;
+                            cursor: pointer;
+                            transition: var(--transition);
+                        }
+
+                        #id-card-merge .idcm-slot-pill:hover {
+                            border-color: var(--accent-color);
+                            color: var(--accent-color);
+                        }
+
+                        #id-card-merge .idcm-slot-pill.loaded {
+                            border-color: var(--accent-color);
+                            background: var(--accent-alpha);
+                            color: var(--accent-color);
+                        }
+
+                        #id-card-merge .idcm-layout-grid {
+                            display: grid;
+                            grid-template-columns: repeat(2, 1fr);
+                            gap: 8px;
+                        }
+
+                        #id-card-merge .idcm-layout-btn {
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            gap: 8px;
+                            height: 40px;
+                            padding: 0 10px;
+                            font-size: 0.8rem;
+                            font-weight: 600;
+                        }
+
+                        #id-card-merge .idcm-actions-row {
+                            display: grid;
+                            grid-template-columns: repeat(3, 1fr);
+                            gap: 8px;
+                        }
+
+                        #id-card-merge .idcm-actions-row .bg-option-btn {
+                            height: 36px;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            gap: 5px;
+                            font-size: 0.78rem;
+                            font-weight: 600;
+                            padding: 0 6px;
+                        }
+
+                        #id-card-merge .idcm-download-stack {
+                            display: flex;
+                            flex-direction: column;
+                            gap: 8px;
+                            margin-top: 1.25rem;
+                            padding-top: 1rem;
+                            border-top: 1px solid var(--border-color);
+                        }
+
+                        #id-card-merge .idcm-secondary-dl {
+                            width: 100%;
+                            justify-content: center;
+                            display: flex;
+                            align-items: center;
+                            gap: 8px;
+                            height: 42px;
+                            border-radius: 12px;
+                            border: 1px solid var(--border-strong);
+                            background: var(--surface-color);
+                            color: var(--text-primary);
+                            font-size: 0.88rem;
+                            font-weight: 600;
+                            cursor: pointer;
+                            transition: var(--transition);
+                        }
+
+                        #id-card-merge .idcm-secondary-dl:hover:not(:disabled) {
+                            border-color: var(--accent-color);
+                            color: var(--accent-color);
+                            background: var(--accent-alpha);
+                        }
+
+                        #id-card-merge .idcm-secondary-dl:disabled,
+                        #id-card-merge .primary-btn:disabled {
+                            opacity: 0.5;
+                            cursor: not-allowed;
+                        }
+
+                        #id-card-merge .idcm-label {
+                            display: block;
+                            font-size: 0.76rem;
+                            font-weight: 700;
+                            color: var(--text-secondary);
+                            margin-bottom: 8px;
+                            text-transform: uppercase;
+                            letter-spacing: 0.5px;
+                        }
+
+                        #id-card-merge .custom-select-options {
+                            max-height: 240px;
+                            overflow-y: auto;
+                        }
+
+                        @media (max-width: 768px) {
+                            #id-card-merge .idcm-upload-grid {
+                                grid-template-columns: 1fr;
+                            }
+
+                            #id-card-merge .idcm-drop-slot {
+                                min-height: 160px;
+                                padding: 1.75rem 1.25rem;
+                            }
+
+                            #id-card-merge .idcm-stage-box {
+                                min-height: 360px;
+                                padding: 14px;
+                            }
+
+                            #id-card-merge .idcm-handle {
+                                width: 16px;
+                                height: 16px;
+                            }
+
+                            #id-card-merge .idcm-handle[data-corner="nw"] { top: -8px; left: -8px; }
+                            #id-card-merge .idcm-handle[data-corner="ne"] { top: -8px; right: -8px; }
+                            #id-card-merge .idcm-handle[data-corner="sw"] { bottom: -8px; left: -8px; }
+                            #id-card-merge .idcm-handle[data-corner="se"] { bottom: -8px; right: -8px; }
+                        }
+                    </style>
+
+                    <div id="id-card-merge" class="tab-content">
+                        <input type="file" id="idcm-front-input" accept="image/*,application/pdf,.pdf" hidden>
+                        <input type="file" id="idcm-back-input" accept="image/*,application/pdf,.pdf" hidden>
+
+                        <div id="idcm-upload-view" class="idcm-upload-grid">
+                            <div class="drop-zone idcm-drop-slot" id="idcm-front-drop" role="button" tabindex="0">
+                                <div class="drop-zone-content">
+                                    <div class="icon-wrapper">
+                                        <i data-lucide="credit-card"></i>
+                                    </div>
+                                    <h3>Front Side</h3>
+                                    <span class="file-info">Image or PDF</span>
+                                </div>
+                            </div>
+                            <div class="drop-zone idcm-drop-slot" id="idcm-back-drop" role="button" tabindex="0">
+                                <div class="drop-zone-content">
+                                    <div class="icon-wrapper">
+                                        <i data-lucide="credit-card"></i>
+                                    </div>
+                                    <h3>Back Side</h3>
+                                    <span class="file-info">Image or PDF</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="idcm-preview-container" class="preview-container hidden">
+                            <div class="preview-header">
+                                <span id="idcm-status-label">A4 · Portrait</span>
+                                <div style="display:flex; gap:12px; align-items:center;">
+                                    <button id="idcm-clear-btn" class="clear-all-btn" type="button">
+                                        <i data-lucide="trash-2" style="width:14px;"></i> Clear All
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="idcm-tool-layout">
+                                <div class="idcm-stage-box" id="idcm-stage-box">
+                                    <div class="idcm-page-sheet" id="idcm-page-sheet">
+                                        <div class="idcm-snap-line v" id="idcm-snap-v"></div>
+                                        <div class="idcm-snap-line h" id="idcm-snap-h"></div>
+                                        <div id="idcm-items-layer" style="position:absolute; inset:0;"></div>
+                                    </div>
+                                </div>
+
+                                <div class="bg-controls-panel">
+                                    <div class="control-group">
+                                        <label class="idcm-label">Sides</label>
+                                        <div class="idcm-slot-pills">
+                                            <button type="button" class="idcm-slot-pill" id="idcm-replace-front">
+                                                <i data-lucide="upload" style="width:14px; height:14px;"></i> Front
+                                            </button>
+                                            <button type="button" class="idcm-slot-pill" id="idcm-replace-back">
+                                                <i data-lucide="upload" style="width:14px; height:14px;"></i> Back
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <div class="control-group">
+                                        <label class="idcm-label">Layout</label>
+                                        <div class="idcm-layout-grid">
+                                            <button type="button" class="bg-option-btn idcm-layout-btn active" data-idcm-layout="vertical">
+                                                <svg width="14" height="16" viewBox="0 0 14 16" fill="none" aria-hidden="true">
+                                                    <rect x="1" y="1" width="12" height="6" rx="1.2" stroke="currentColor" stroke-width="1.5"/>
+                                                    <rect x="1" y="9" width="12" height="6" rx="1.2" stroke="currentColor" stroke-width="1.5"/>
+                                                </svg>
+                                                Top &amp; Bottom
+                                            </button>
+                                            <button type="button" class="bg-option-btn idcm-layout-btn" data-idcm-layout="horizontal">
+                                                <svg width="16" height="14" viewBox="0 0 16 14" fill="none" aria-hidden="true">
+                                                    <rect x="1" y="1" width="6" height="12" rx="1.2" stroke="currentColor" stroke-width="1.5"/>
+                                                    <rect x="9" y="1" width="6" height="12" rx="1.2" stroke="currentColor" stroke-width="1.5"/>
+                                                </svg>
+                                                Left &amp; Right
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <div class="control-group">
+                                        <label class="idcm-label">Page Size</label>
+                                        <div class="custom-select-container" id="idcm-size-select">
+                                            <button type="button" class="custom-select-trigger" id="idcm-size-trigger" aria-haspopup="listbox" aria-expanded="false">
+                                                <span id="idcm-size-value">A4 (210 × 297 mm)</span>
+                                                <i data-lucide="chevron-down" class="trigger-arrow"></i>
+                                            </button>
+                                            <div class="custom-select-options" id="idcm-size-options" role="listbox">
+                                                <div class="custom-select-option active" data-value="a4" role="option" aria-selected="true">A4 (210 × 297 mm)</div>
+                                                <div class="custom-select-option" data-value="a3" role="option" aria-selected="false">A3 (297 × 420 mm)</div>
+                                                <div class="custom-select-option" data-value="a5" role="option" aria-selected="false">A5 (148 × 210 mm)</div>
+                                                <div class="custom-select-option" data-value="letter" role="option" aria-selected="false">Letter (8.5 × 11 in)</div>
+                                                <div class="custom-select-option" data-value="legal" role="option" aria-selected="false">Legal (8.5 × 14 in)</div>
+                                                <div class="custom-select-option" data-value="4x6" role="option" aria-selected="false">4 × 6 in (Photo)</div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="control-group">
+                                        <label class="idcm-label">Orientation</label>
+                                        <div class="idcm-layout-grid">
+                                            <button type="button" class="bg-option-btn idcm-layout-btn active" data-idcm-orient="portrait">Portrait</button>
+                                            <button type="button" class="bg-option-btn idcm-layout-btn" data-idcm-orient="landscape">Landscape</button>
+                                        </div>
+                                    </div>
+
+                                    <div class="control-group">
+                                        <label class="idcm-label">Adjust</label>
+                                        <div class="idcm-actions-row">
+                                            <button type="button" class="bg-option-btn" id="idcm-rotate-btn" title="Rotate Selected">
+                                                <i data-lucide="rotate-cw" style="width:14px; height:14px;"></i> Rotate
+                                            </button>
+                                            <button type="button" class="bg-option-btn" id="idcm-swap-btn" title="Swap Sides">
+                                                <i data-lucide="arrow-left-right" style="width:14px; height:14px;"></i> Swap
+                                            </button>
+                                            <button type="button" class="bg-option-btn" id="idcm-reset-btn" title="Reset Layout">
+                                                <i data-lucide="rotate-ccw" style="width:14px; height:14px;"></i> Reset
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <div class="idcm-download-stack">
+                                        <button type="button" id="idcm-download-pdf" class="primary-btn btn-download-success" style="width:100%; justify-content:center;">
+                                            <i data-lucide="file-text"></i> Download PDF
+                                        </button>
+                                        <button type="button" id="idcm-download-img" class="idcm-secondary-dl">
+                                            <i data-lucide="image" style="width:16px; height:16px;"></i> Download Image
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
 
 
                     <!-- Swift Assistant Section -->
@@ -7750,7 +8218,8 @@
                                                     style="display: block; font-size: 0.75rem; font-weight: 700; color: var(--text-secondary); margin-bottom: 4px;">API
                                                     Key</label>
                                                 <input type="password" id="assistant-api-key" class="password-input"
-                                                    placeholder="Paste API key..."
+                                                    placeholder="Paste API key..." autocomplete="new-password"
+                                                    data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other"
                                                     style="margin-bottom: 0; padding: 6px 10px; height: 32px; font-size: 0.8rem; width: 100%;">
                                             </div>
 
@@ -17502,6 +17971,7 @@ Do not include headings, numbering, or explanation. Output only the 4 raw remark
             'protect-pdf': ['protect pdf', 'encrypt pdf', 'add password to pdf', 'lock pdf', 'secure document', 'restrict editing', 'password protect', 'censor access'],
             'bg-remover': ['remove bg', 'background remover', 'transparent image', 'erase background', 'cutout', 'ai remover', 'swift removal', 'bg erase', 'png cutout', 'remove backdrop', 'mask background'],
             'collage-maker': ['collage maker', 'photo grid', 'combine images', 'layout grid', 'moodboard', 'photomontage', 'grid layout', 'arrange photos', 'stitch pictures'],
+            'id-card-merge': ['id card', 'id merge', 'aadhaar', 'aadhar', 'pan card', 'front back', 'front and back', 'photocopy', 'combine id', 'voter id', 'driving license', 'passport', 'two sides', 'both sides', 'merge images'],
             'word-to-pdf': ['word to pdf', 'docx to pdf', 'doc to pdf', 'office convert', 'microsoft word to pdf', 'convert docx', 'convert doc'],
             'scanner': ['scanner', 'camera scan', 'scan document', 'crop scanner', 'scan page', 'ocr', 'extract text from image', 'digitize', 'image ocr', 'read text'],
             'webpage-to-pdf': ['webpage to pdf', 'url to pdf', 'website scan', 'save website', 'html to pdf', 'convert url', 'link to pdf', 'download site'],
@@ -17559,6 +18029,7 @@ Do not include headings, numbering, or explanation. Output only the 4 raw remark
                 { id: 'protect-pdf', label: 'Protect PDF', icon: 'lock' },
                 { id: 'bg-remover', label: 'Remove BG', icon: 'eraser' },
                 { id: 'collage-maker', label: 'Collage Maker', icon: 'layout' },
+                { id: 'id-card-merge', label: 'ID Card Merge', icon: 'credit-card' },
                 { id: 'word-to-pdf', label: 'Word to PDF', icon: 'file-up' },
                 { id: 'webpage-to-pdf', label: 'Webpage to PDF', icon: 'globe' },
                 { id: 'redact-pdf', label: 'Redact PDF', icon: 'eye-off' },
@@ -17844,6 +18315,760 @@ Do not include headings, numbering, or explanation. Output only the 4 raw remark
             <span>More</span>
         </button>
     </div>
+
+    <script id="idcm-script">
+        (function () {
+            'use strict';
+
+            const PAGE_SIZES_MM = {
+                a4: { label: 'A4', w: 210, h: 297 },
+                a3: { label: 'A3', w: 297, h: 420 },
+                a5: { label: 'A5', w: 148, h: 210 },
+                letter: { label: 'Letter', w: 215.9, h: 279.4 },
+                legal: { label: 'Legal', w: 215.9, h: 355.6 },
+                '4x6': { label: '4 × 6 in', w: 101.6, h: 152.4 }
+            };
+
+            const state = {
+                layout: 'vertical', // 'vertical' | 'horizontal'
+                pageSize: 'a4',
+                orientation: 'portrait', // 'portrait' | 'landscape'
+                selected: null, // 'front' | 'back' | null
+                sides: {
+                    front: null, // { url, img, natW, natH, x, y, w, h, rotation } (coords normalized 0..1 of page)
+                    back: null
+                }
+            };
+
+            const el = {
+                tab: document.getElementById('id-card-merge'),
+                frontInput: document.getElementById('idcm-front-input'),
+                backInput: document.getElementById('idcm-back-input'),
+                uploadView: document.getElementById('idcm-upload-view'),
+                frontDrop: document.getElementById('idcm-front-drop'),
+                backDrop: document.getElementById('idcm-back-drop'),
+                previewContainer: document.getElementById('idcm-preview-container'),
+                statusLabel: document.getElementById('idcm-status-label'),
+                clearBtn: document.getElementById('idcm-clear-btn'),
+                stageBox: document.getElementById('idcm-stage-box'),
+                pageSheet: document.getElementById('idcm-page-sheet'),
+                itemsLayer: document.getElementById('idcm-items-layer'),
+                snapV: document.getElementById('idcm-snap-v'),
+                snapH: document.getElementById('idcm-snap-h'),
+                replaceFront: document.getElementById('idcm-replace-front'),
+                replaceBack: document.getElementById('idcm-replace-back'),
+                sizeSelect: document.getElementById('idcm-size-select'),
+                sizeTrigger: document.getElementById('idcm-size-trigger'),
+                sizeValue: document.getElementById('idcm-size-value'),
+                sizeOptions: document.getElementById('idcm-size-options'),
+                rotateBtn: document.getElementById('idcm-rotate-btn'),
+                swapBtn: document.getElementById('idcm-swap-btn'),
+                resetBtn: document.getElementById('idcm-reset-btn'),
+                downloadPdfBtn: document.getElementById('idcm-download-pdf'),
+                downloadImgBtn: document.getElementById('idcm-download-img')
+            };
+
+            if (!el.tab) return;
+
+            let dragCtx = null;
+            let resizeObserver = null;
+
+            function getPageDimsMm() {
+                const base = PAGE_SIZES_MM[state.pageSize] || PAGE_SIZES_MM.a4;
+                if (state.orientation === 'landscape') {
+                    return { w: Math.max(base.w, base.h), h: Math.min(base.w, base.h), label: base.label };
+                }
+                return { w: Math.min(base.w, base.h), h: Math.max(base.w, base.h), label: base.label };
+            }
+
+            function getEffectiveAspect(side) {
+                const rotated = side.rotation % 180 !== 0;
+                return rotated ? (side.natH / side.natW) : (side.natW / side.natH);
+            }
+
+            function loadImageElement(src) {
+                return new Promise((resolve, reject) => {
+                    const img = new Image();
+                    img.onload = () => resolve(img);
+                    img.onerror = reject;
+                    img.src = src;
+                });
+            }
+
+            async function fileToCanvasUrl(file, pageNum = 1) {
+                const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
+                if (isPdf) {
+                    const buf = await file.arrayBuffer();
+                    const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+                    const safePage = Math.min(Math.max(1, pageNum), pdf.numPages);
+                    const page = await pdf.getPage(safePage);
+                    const baseVp = page.getViewport({ scale: 1 });
+                    const targetMax = 1800;
+                    const scale = Math.min(3, targetMax / Math.max(baseVp.width, baseVp.height));
+                    const vp = page.getViewport({ scale });
+                    const canvas = document.createElement('canvas');
+                    canvas.width = Math.round(vp.width);
+                    canvas.height = Math.round(vp.height);
+                    const ctx = canvas.getContext('2d');
+                    ctx.fillStyle = '#ffffff';
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+                    await page.render({ canvasContext: ctx, viewport: vp }).promise;
+                    return { url: canvas.toDataURL('image/jpeg', 0.92), numPages: pdf.numPages };
+                }
+                const dataUrl = await new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.onload = () => resolve(reader.result);
+                    reader.onerror = reject;
+                    reader.readAsDataURL(file);
+                });
+                return { url: dataUrl, numPages: 1 };
+            }
+
+            function normalizeSideImage(img) {
+                const maxDim = 1800;
+                const w = img.naturalWidth || img.width;
+                const h = img.naturalHeight || img.height;
+                if (Math.max(w, h) <= maxDim) {
+                    return { url: img.src, img, natW: w, natH: h };
+                }
+                const scale = maxDim / Math.max(w, h);
+                const canvas = document.createElement('canvas');
+                canvas.width = Math.round(w * scale);
+                canvas.height = Math.round(h * scale);
+                const ctx = canvas.getContext('2d');
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                return { url: canvas.toDataURL('image/jpeg', 0.92), img: null, natW: canvas.width, natH: canvas.height };
+            }
+
+            async function createSideFromUrl(url) {
+                const rawImg = await loadImageElement(url);
+                const normalized = normalizeSideImage(rawImg);
+                const finalImg = normalized.img || await loadImageElement(normalized.url);
+                return {
+                    url: normalized.url,
+                    img: finalImg,
+                    natW: normalized.natW,
+                    natH: normalized.natH,
+                    x: 0.5,
+                    y: 0.5,
+                    w: 0.8,
+                    h: 0.35,
+                    rotation: 0
+                };
+            }
+
+            function computeSmartSlotLayout(sideKey) {
+                const side = state.sides[sideKey];
+                if (!side) return;
+                const page = getPageDimsMm();
+                const marginX = 0.045;
+                const marginY = 0.04;
+                const gap = 0.032;
+
+                let cellX, cellY, cellW, cellH;
+                if (state.layout === 'vertical') {
+                    cellW = 1 - marginX * 2;
+                    cellH = (1 - marginY * 2 - gap) / 2;
+                    cellX = marginX;
+                    cellY = sideKey === 'front' ? marginY : (marginY + cellH + gap);
+                } else {
+                    cellW = (1 - marginX * 2 - gap) / 2;
+                    cellH = 1 - marginY * 2;
+                    cellX = sideKey === 'front' ? marginX : (marginX + cellW + gap);
+                    cellY = marginY;
+                }
+
+                // Convert cell to physical mm to fit card preserving exact aspect ratio
+                const cellWMm = cellW * page.w;
+                const cellHMm = cellH * page.h;
+                const aspect = getEffectiveAspect(side);
+
+                let fitWMm, fitHMm;
+                if (cellWMm / cellHMm > aspect) {
+                    fitHMm = cellHMm;
+                    fitWMm = fitHMm * aspect;
+                } else {
+                    fitWMm = cellWMm;
+                    fitHMm = fitWMm / aspect;
+                }
+
+                side.w = fitWMm / page.w;
+                side.h = fitHMm / page.h;
+                side.x = cellX + cellW / 2;
+                side.y = cellY + cellH / 2;
+            }
+
+            function refitAllSides() {
+                if (state.sides.front) computeSmartSlotLayout('front');
+                if (state.sides.back) computeSmartSlotLayout('back');
+            }
+
+            async function handleFileUpload(file, targetSide) {
+                if (!file) return;
+                try {
+                    const { url, numPages } = await fileToCanvasUrl(file, 1);
+                    state.sides[targetSide] = await createSideFromUrl(url);
+
+                    // If user uploads a multi-page PDF into Front and Back is empty, auto-fill page 2 as Back
+                    if (numPages >= 2 && targetSide === 'front' && !state.sides.back) {
+                        const page2 = await fileToCanvasUrl(file, 2);
+                        state.sides.back = await createSideFromUrl(page2.url);
+                    }
+
+                    state.selected = targetSide;
+                    refitAllSides();
+                    updateUI();
+                } catch (err) {
+                    console.error('ID Card Merge load error:', err);
+                }
+            }
+
+            function updateSheetSize() {
+                const page = getPageDimsMm();
+                const boxW = Math.max(200, el.stageBox.clientWidth - 48);
+                const maxH = window.innerWidth <= 768 ? 480 : 620;
+                const ratio = page.w / page.h;
+
+                let dispW, dispH;
+                if (boxW / maxH > ratio) {
+                    dispH = maxH;
+                    dispW = dispH * ratio;
+                } else {
+                    dispW = boxW;
+                    dispH = dispW / ratio;
+                }
+
+                el.pageSheet.style.width = `${Math.round(dispW)}px`;
+                el.pageSheet.style.height = `${Math.round(dispH)}px`;
+            }
+
+            function getEmptySlotRect(sideKey) {
+                const marginX = 0.045;
+                const marginY = 0.04;
+                const gap = 0.032;
+                if (state.layout === 'vertical') {
+                    const w = 1 - marginX * 2;
+                    const h = (1 - marginY * 2 - gap) / 2;
+                    return {
+                        left: marginX * 100,
+                        top: (sideKey === 'front' ? marginY : (marginY + h + gap)) * 100,
+                        width: w * 100,
+                        height: h * 100
+                    };
+                }
+                const w = (1 - marginX * 2 - gap) / 2;
+                const h = 1 - marginY * 2;
+                return {
+                    left: (sideKey === 'front' ? marginX : (marginX + w + gap)) * 100,
+                    top: marginY * 100,
+                    width: w * 100,
+                    height: h * 100
+                };
+            }
+
+            function renderPreview() {
+                const hasAny = Boolean(state.sides.front || state.sides.back);
+                el.uploadView.classList.toggle('hidden', hasAny);
+                el.previewContainer.classList.toggle('hidden', !hasAny);
+
+                const page = getPageDimsMm();
+                const orientText = state.orientation === 'landscape' ? 'Landscape' : 'Portrait';
+                el.statusLabel.textContent = `${page.label} · ${orientText}`;
+
+                el.replaceFront.classList.toggle('loaded', Boolean(state.sides.front));
+                el.replaceBack.classList.toggle('loaded', Boolean(state.sides.back));
+                el.downloadPdfBtn.disabled = !hasAny;
+                el.downloadImgBtn.disabled = !hasAny;
+
+                document.querySelectorAll('[data-idcm-layout]').forEach(btn => {
+                    btn.classList.toggle('active', btn.getAttribute('data-idcm-layout') === state.layout);
+                });
+                document.querySelectorAll('[data-idcm-orient]').forEach(btn => {
+                    btn.classList.toggle('active', btn.getAttribute('data-idcm-orient') === state.orientation);
+                });
+
+                if (!hasAny) return;
+                updateSheetSize();
+
+                el.itemsLayer.innerHTML = '';
+
+                ['front', 'back'].forEach(sideKey => {
+                    const side = state.sides[sideKey];
+                    if (!side) {
+                        const rect = getEmptySlotRect(sideKey);
+                        const empty = document.createElement('div');
+                        empty.className = 'idcm-empty-slot';
+                        empty.style.left = `${rect.left}%`;
+                        empty.style.top = `${rect.top}%`;
+                        empty.style.width = `${rect.width}%`;
+                        empty.style.height = `${rect.height}%`;
+                        empty.innerHTML = `<i data-lucide="plus" style="width:20px; height:20px;"></i><span>${sideKey === 'front' ? 'Front Side' : 'Back Side'}</span>`;
+                        empty.addEventListener('click', (e) => {
+                            e.stopPropagation();
+                            (sideKey === 'front' ? el.frontInput : el.backInput).click();
+                        });
+                        el.itemsLayer.appendChild(empty);
+                        return;
+                    }
+
+                    const card = document.createElement('div');
+                    card.className = 'idcm-card-item' + (state.selected === sideKey ? ' selected' : '');
+                    card.dataset.side = sideKey;
+
+                    const sheetW = el.pageSheet.clientWidth || 400;
+                    const sheetH = el.pageSheet.clientHeight || 560;
+                    const rotated = side.rotation % 180 !== 0;
+
+                    const boxW = side.w * sheetW;
+                    const boxH = side.h * sheetH;
+
+                    card.style.left = `${side.x * sheetW - boxW / 2}px`;
+                    card.style.top = `${side.y * sheetH - boxH / 2}px`;
+                    card.style.width = `${boxW}px`;
+                    card.style.height = `${boxH}px`;
+
+                    const img = document.createElement('img');
+                    img.src = side.url;
+                    img.alt = sideKey;
+                    if (rotated) {
+                        img.style.position = 'absolute';
+                        img.style.width = `${boxH}px`;
+                        img.style.height = `${boxW}px`;
+                        img.style.left = `${(boxW - boxH) / 2}px`;
+                        img.style.top = `${(boxH - boxW) / 2}px`;
+                        img.style.transform = `rotate(${side.rotation}deg)`;
+                    } else if (side.rotation !== 0) {
+                        img.style.transform = `rotate(${side.rotation}deg)`;
+                    }
+                    card.appendChild(img);
+
+                    ['nw', 'ne', 'sw', 'se'].forEach(corner => {
+                        const handle = document.createElement('div');
+                        handle.className = 'idcm-handle';
+                        handle.dataset.corner = corner;
+                        handle.addEventListener('pointerdown', (e) => startResize(e, sideKey, corner));
+                        card.appendChild(handle);
+                    });
+
+                    card.addEventListener('pointerdown', (e) => {
+                        if (e.target.classList.contains('idcm-handle')) return;
+                        startDrag(e, sideKey);
+                    });
+
+                    el.itemsLayer.appendChild(card);
+                });
+
+                if (window.lucide && typeof lucide.createIcons === 'function') {
+                    lucide.createIcons({ root: el.itemsLayer });
+                }
+            }
+
+            function updateUI() {
+                renderPreview();
+            }
+
+            function hideSnapLines() {
+                el.snapV.classList.remove('visible');
+                el.snapH.classList.remove('visible');
+            }
+
+            function startDrag(e, sideKey) {
+                e.preventDefault();
+                e.stopPropagation();
+                state.selected = sideKey;
+                renderPreview();
+
+                const side = state.sides[sideKey];
+                const sheetW = el.pageSheet.clientWidth;
+                const sheetH = el.pageSheet.clientHeight;
+
+                dragCtx = {
+                    mode: 'drag',
+                    sideKey,
+                    startX: e.clientX,
+                    startY: e.clientY,
+                    origX: side.x,
+                    origY: side.y,
+                    sheetW,
+                    sheetH
+                };
+            }
+
+            function startResize(e, sideKey, corner) {
+                e.preventDefault();
+                e.stopPropagation();
+                state.selected = sideKey;
+
+                const side = state.sides[sideKey];
+                const sheetW = el.pageSheet.clientWidth;
+                const sheetH = el.pageSheet.clientHeight;
+
+                dragCtx = {
+                    mode: 'resize',
+                    sideKey,
+                    corner,
+                    startX: e.clientX,
+                    startY: e.clientY,
+                    origW: side.w * sheetW,
+                    origH: side.h * sheetH,
+                    origCenterX: side.x * sheetW,
+                    origCenterY: side.y * sheetH,
+                    sheetW,
+                    sheetH,
+                    aspect: (side.w * sheetW) / (side.h * sheetH)
+                };
+            }
+
+            window.addEventListener('pointermove', (e) => {
+                if (!dragCtx) return;
+                const side = state.sides[dragCtx.sideKey];
+                if (!side) return;
+
+                if (dragCtx.mode === 'drag') {
+                    const dx = (e.clientX - dragCtx.startX) / dragCtx.sheetW;
+                    const dy = (e.clientY - dragCtx.startY) / dragCtx.sheetH;
+                    let nx = dragCtx.origX + dx;
+                    let ny = dragCtx.origY + dy;
+
+                    // Gentle snap to page center
+                    const snapTol = 0.015;
+                    let snappedV = false;
+                    let snappedH = false;
+                    if (Math.abs(nx - 0.5) < snapTol) {
+                        nx = 0.5;
+                        snappedV = true;
+                    }
+                    if (Math.abs(ny - 0.5) < snapTol) {
+                        ny = 0.5;
+                        snappedH = true;
+                    }
+                    el.snapV.classList.toggle('visible', snappedV);
+                    el.snapH.classList.toggle('visible', snappedH);
+
+                    const halfW = side.w / 2;
+                    const halfH = side.h / 2;
+                    side.x = Math.min(1 - Math.min(0.05, halfW), Math.max(Math.min(0.05, halfW), nx));
+                    side.y = Math.min(1 - Math.min(0.05, halfH), Math.max(Math.min(0.05, halfH), ny));
+                    renderPreview();
+                } else if (dragCtx.mode === 'resize') {
+                    const dx = e.clientX - dragCtx.startX;
+                    const dy = e.clientY - dragCtx.startY;
+                    const sx = dragCtx.corner.includes('e') ? 1 : -1;
+                    const sy = dragCtx.corner.includes('s') ? 1 : -1;
+
+                    const projW = dragCtx.origW + dx * sx;
+                    const projH = dragCtx.origH + dy * sy;
+
+                    // Use dominant delta while strictly locking aspect ratio
+                    const scaleW = projW / dragCtx.origW;
+                    const scaleH = projH / dragCtx.origH;
+                    const scale = Math.max(
+                        0.15,
+                        Math.min(
+                            2.5,
+                            Math.abs(scaleW - 1) > Math.abs(scaleH - 1) ? scaleW : scaleH
+                        )
+                    );
+
+                    const newW = Math.min(dragCtx.sheetW * 0.98, Math.max(48, dragCtx.origW * scale));
+                    const newH = newW / dragCtx.aspect;
+
+                    // Keep opposite corner anchored for natural resizing
+                    const deltaW = newW - dragCtx.origW;
+                    const deltaH = newH - dragCtx.origH;
+                    const newCX = dragCtx.origCenterX + (deltaW / 2) * sx;
+                    const newCY = dragCtx.origCenterY + (deltaH / 2) * sy;
+
+                    side.w = newW / dragCtx.sheetW;
+                    side.h = newH / dragCtx.sheetH;
+                    side.x = newCX / dragCtx.sheetW;
+                    side.y = newCY / dragCtx.sheetH;
+                    renderPreview();
+                }
+            });
+
+            window.addEventListener('pointerup', () => {
+                if (dragCtx) {
+                    dragCtx = null;
+                    hideSnapLines();
+                }
+            });
+
+            el.pageSheet.addEventListener('pointerdown', (e) => {
+                if (e.target === el.pageSheet || e.target === el.itemsLayer) {
+                    state.selected = null;
+                    renderPreview();
+                }
+            });
+
+            // Build export canvas at controlled resolution
+            function renderExportCanvas(longEdgePx) {
+                const page = getPageDimsMm();
+                const ratio = page.w / page.h;
+                const canvas = document.createElement('canvas');
+                if (ratio >= 1) {
+                    canvas.width = longEdgePx;
+                    canvas.height = Math.round(longEdgePx / ratio);
+                } else {
+                    canvas.height = longEdgePx;
+                    canvas.width = Math.round(longEdgePx * ratio);
+                }
+                const ctx = canvas.getContext('2d');
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.imageSmoothingEnabled = true;
+                ctx.imageSmoothingQuality = 'high';
+
+                ['front', 'back'].forEach(sideKey => {
+                    const side = state.sides[sideKey];
+                    if (!side || !side.img) return;
+                    const cx = side.x * canvas.width;
+                    const cy = side.y * canvas.height;
+                    const drawBoxW = side.w * canvas.width;
+                    const drawBoxH = side.h * canvas.height;
+                    const rotated = side.rotation % 180 !== 0;
+
+                    ctx.save();
+                    ctx.translate(cx, cy);
+                    ctx.rotate((side.rotation * Math.PI) / 180);
+                    if (rotated) {
+                        ctx.drawImage(side.img, -drawBoxH / 2, -drawBoxW / 2, drawBoxH, drawBoxW);
+                    } else {
+                        ctx.drawImage(side.img, -drawBoxW / 2, -drawBoxH / 2, drawBoxW, drawBoxH);
+                    }
+                    ctx.restore();
+                });
+
+                return canvas;
+            }
+
+            function canvasToBlob(canvas, quality) {
+                return new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', quality));
+            }
+
+            // Silent WhatsApp-like image compression
+            async function createCompressedImageBlob() {
+                const canvas = renderExportCanvas(1600);
+                let quality = 0.78;
+                let blob = await canvasToBlob(canvas, quality);
+                const softLimitBytes = 420 * 1024;
+                while (blob && blob.size > softLimitBytes && quality > 0.56) {
+                    quality -= 0.08;
+                    blob = await canvasToBlob(canvas, quality);
+                }
+                return blob;
+            }
+
+            function triggerBlobDownload(blob, filename) {
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                setTimeout(() => URL.revokeObjectURL(url), 5000);
+            }
+
+            function getExportBaseName() {
+                const page = getPageDimsMm();
+                const safeLabel = page.label.replace(/[^a-zA-Z0-9]+/g, '-').toLowerCase();
+                return `id-card-${safeLabel}-${Date.now()}`;
+            }
+
+            async function downloadAsImage() {
+                if (!state.sides.front && !state.sides.back) return;
+                el.downloadImgBtn.disabled = true;
+                try {
+                    const blob = await createCompressedImageBlob();
+                    if (blob) triggerBlobDownload(blob, `${getExportBaseName()}.jpg`);
+                } finally {
+                    el.downloadImgBtn.disabled = false;
+                }
+            }
+
+            async function downloadAsPdf() {
+                if (!state.sides.front && !state.sides.back) return;
+                el.downloadPdfBtn.disabled = true;
+                try {
+                    const page = getPageDimsMm();
+                    const canvas = renderExportCanvas(1654);
+                    let quality = 0.78;
+                    let dataUrl = canvas.toDataURL('image/jpeg', quality);
+                    // Silent cap so embedded PDF stream stays compact and crisp
+                    while (dataUrl.length > 520 * 1024 && quality > 0.55) {
+                        quality -= 0.08;
+                        dataUrl = canvas.toDataURL('image/jpeg', quality);
+                    }
+                    const { jsPDF } = window.jspdf;
+                    const isLandscape = state.orientation === 'landscape';
+                    const pdf = new jsPDF({
+                        orientation: isLandscape ? 'l' : 'p',
+                        unit: 'mm',
+                        format: [Math.min(page.w, page.h), Math.max(page.w, page.h)],
+                        compress: true
+                    });
+                    const pdfW = pdf.internal.pageSize.getWidth();
+                    const pdfH = pdf.internal.pageSize.getHeight();
+                    pdf.addImage(dataUrl, 'JPEG', 0, 0, pdfW, pdfH, undefined, 'FAST');
+                    const blob = pdf.output('blob');
+                    triggerBlobDownload(blob, `${getExportBaseName()}.pdf`);
+                } finally {
+                    el.downloadPdfBtn.disabled = false;
+                }
+            }
+
+            // Wire drop zones & file inputs
+            function bindDropSlot(dropEl, inputEl, sideKey) {
+                dropEl.addEventListener('click', () => inputEl.click());
+                dropEl.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        inputEl.click();
+                    }
+                });
+                ['dragenter', 'dragover'].forEach(evt => {
+                    dropEl.addEventListener(evt, (e) => {
+                        e.preventDefault();
+                        dropEl.classList.add('drag-over');
+                    });
+                });
+                ['dragleave', 'drop'].forEach(evt => {
+                    dropEl.addEventListener(evt, (e) => {
+                        e.preventDefault();
+                        dropEl.classList.remove('drag-over');
+                    });
+                });
+                dropEl.addEventListener('drop', (e) => {
+                    const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+                    if (file) handleFileUpload(file, sideKey);
+                });
+                inputEl.addEventListener('change', (e) => {
+                    const file = e.target.files && e.target.files[0];
+                    if (file) handleFileUpload(file, sideKey);
+                    inputEl.value = '';
+                });
+            }
+
+            bindDropSlot(el.frontDrop, el.frontInput, 'front');
+            bindDropSlot(el.backDrop, el.backInput, 'back');
+
+            el.replaceFront.addEventListener('click', () => el.frontInput.click());
+            el.replaceBack.addEventListener('click', () => el.backInput.click());
+
+            el.clearBtn.addEventListener('click', () => {
+                state.sides.front = null;
+                state.sides.back = null;
+                state.selected = null;
+                updateUI();
+            });
+
+            // Layout buttons
+            document.querySelectorAll('[data-idcm-layout]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const nextLayout = btn.getAttribute('data-idcm-layout');
+                    if (state.layout === nextLayout) return;
+                    state.layout = nextLayout;
+                    // Default orientation pairs cleanly with layout for maximum card size
+                    state.orientation = nextLayout === 'horizontal' ? 'landscape' : 'portrait';
+                    refitAllSides();
+                    updateUI();
+                });
+            });
+
+            // Orientation buttons
+            document.querySelectorAll('[data-idcm-orient]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const nextOrient = btn.getAttribute('data-idcm-orient');
+                    if (state.orientation === nextOrient) return;
+                    state.orientation = nextOrient;
+                    refitAllSides();
+                    updateUI();
+                });
+            });
+
+            // Custom Page Size Dropdown
+            el.sizeTrigger.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const isOpen = el.sizeSelect.classList.toggle('open');
+                el.sizeTrigger.setAttribute('aria-expanded', String(isOpen));
+            });
+
+            el.sizeOptions.querySelectorAll('.custom-select-option').forEach(opt => {
+                opt.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const val = opt.getAttribute('data-value');
+                    state.pageSize = val;
+                    el.sizeValue.textContent = opt.textContent.trim();
+                    el.sizeOptions.querySelectorAll('.custom-select-option').forEach(o => {
+                        const active = o === opt;
+                        o.classList.toggle('active', active);
+                        o.setAttribute('aria-selected', String(active));
+                    });
+                    el.sizeSelect.classList.remove('open');
+                    el.sizeTrigger.setAttribute('aria-expanded', 'false');
+                    refitAllSides();
+                    updateUI();
+                });
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!el.sizeSelect.contains(e.target)) {
+                    el.sizeSelect.classList.remove('open');
+                    el.sizeTrigger.setAttribute('aria-expanded', 'false');
+                }
+            });
+
+            // Quick Actions
+            el.rotateBtn.addEventListener('click', () => {
+                const targetKey = state.selected || (state.sides.front ? 'front' : (state.sides.back ? 'back' : null));
+                if (!targetKey || !state.sides[targetKey]) return;
+                state.sides[targetKey].rotation = (state.sides[targetKey].rotation + 90) % 360;
+                computeSmartSlotLayout(targetKey);
+                updateUI();
+            });
+
+            el.swapBtn.addEventListener('click', () => {
+                const tmp = state.sides.front;
+                state.sides.front = state.sides.back;
+                state.sides.back = tmp;
+                if (state.selected === 'front') state.selected = 'back';
+                else if (state.selected === 'back') state.selected = 'front';
+                refitAllSides();
+                updateUI();
+            });
+
+            el.resetBtn.addEventListener('click', () => {
+                refitAllSides();
+                updateUI();
+            });
+
+            el.downloadImgBtn.addEventListener('click', downloadAsImage);
+            el.downloadPdfBtn.addEventListener('click', downloadAsPdf);
+
+            // Resize observer keeps preview crisp on window/sidebar resize
+            if (typeof ResizeObserver !== 'undefined') {
+                resizeObserver = new ResizeObserver(() => {
+                    if (!el.previewContainer.classList.contains('hidden')) {
+                        renderPreview();
+                    }
+                });
+                resizeObserver.observe(el.stageBox);
+            } else {
+                window.addEventListener('resize', () => {
+                    if (!el.previewContainer.classList.contains('hidden')) {
+                        renderPreview();
+                    }
+                });
+            }
+
+            if (window.lucide && typeof lucide.createIcons === 'function') {
+                lucide.createIcons({ root: el.tab });
+            }
+        })();
+    </script>
 </body>
 
 </html>
