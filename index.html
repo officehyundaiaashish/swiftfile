@@ -2839,9 +2839,11 @@
                 position: relative;
                 z-index: 10;
                 height: 100%;
-                transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-                    min-width 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-                    max-width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+                will-change: width;
+                transition: width 0.46s cubic-bezier(0.34, 1.36, 0.42, 1),
+                    min-width 0.46s cubic-bezier(0.34, 1.36, 0.42, 1),
+                    max-width 0.46s cubic-bezier(0.34, 1.36, 0.42, 1),
+                    border-radius 0.38s cubic-bezier(0.34, 1.36, 0.42, 1);
             }
 
             .app-sidebar-panel.collapsed {
@@ -2849,6 +2851,39 @@
                 min-width: 72px !important;
                 max-width: 72px !important;
                 overflow: hidden !important;
+            }
+
+            .app-sidebar-panel .hero img {
+                transition: width 0.42s cubic-bezier(0.34, 1.48, 0.44, 1),
+                    height 0.42s cubic-bezier(0.34, 1.48, 0.44, 1),
+                    transform 0.46s cubic-bezier(0.34, 1.56, 0.64, 1);
+            }
+
+            .app-sidebar-panel.collapsed .hero img {
+                transform: scale(1.04);
+            }
+
+            .app-sidebar-panel .converter-tabs .tab-btn {
+                transition: width 0.38s cubic-bezier(0.34, 1.32, 0.42, 1),
+                    height 0.38s cubic-bezier(0.34, 1.32, 0.42, 1),
+                    padding 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                    gap 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                    background 0.2s ease,
+                    color 0.2s ease,
+                    border-color 0.2s ease !important;
+            }
+
+            .sidebar-toggle-btn svg {
+                transition: transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+                .app-sidebar-panel,
+                .app-sidebar-panel .hero img,
+                .app-sidebar-panel .converter-tabs .tab-btn,
+                .sidebar-toggle-btn svg {
+                    transition: none !important;
+                }
             }
 
             .app-sidebar-panel.collapsed .hero {
