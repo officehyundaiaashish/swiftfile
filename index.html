@@ -761,8 +761,7 @@
             background: var(--input-bg);
             border-radius: 20px;
             border: 1px solid var(--border-color);
-            scrollbar-width: thin;
-            scrollbar-color: var(--accent-color) transparent;
+            scrollbar-width: auto;
         }
 
         .preview-scroll::-webkit-scrollbar,
@@ -1591,7 +1590,7 @@
                 pointer-events: none;
                 transform: translateY(-6px) scale(0.98);
                 transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-                scrollbar-width: thin;
+                scrollbar-width: auto;
             }
 
             .mobile-search-dropdown.open {
@@ -1991,8 +1990,7 @@
         #assistant-chat-log {
             -webkit-user-select: text;
             user-select: text;
-            scrollbar-width: thin;
-            scrollbar-color: rgba(128, 128, 128, 0.25) transparent;
+            scrollbar-width: auto;
         }
 
         #assistant-chat-log::-webkit-scrollbar {
@@ -2012,8 +2010,7 @@
         #assistant-input {
             -webkit-user-select: auto !important;
             user-select: auto !important;
-            scrollbar-width: thin;
-            scrollbar-color: rgba(128, 128, 128, 0.25) transparent;
+            scrollbar-width: auto;
             overflow-y: hidden !important;
         }
 
@@ -3108,7 +3105,7 @@
                 max-width: none !important;
                 margin: 0 !important;
                 justify-content: flex-start !important;
-                scrollbar-width: thin;
+                scrollbar-width: auto;
             }
 
             .tab-btn {
@@ -6044,25 +6041,54 @@
         }
 
         /* =====================================================================
-           CUSTOM SUBTLE SCROLLBARS & REDUCED MOTION
+           MODERN AUTO-HIDE SCROLLBARS (NO ARROWS, ZERO CLUTTER)
            ===================================================================== */
-        ::-webkit-scrollbar {
-            width: 7px;
-            height: 7px;
+        *::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
         }
 
-        ::-webkit-scrollbar-track {
+        *::-webkit-scrollbar-button {
+            display: none;
+            width: 0;
+            height: 0;
+        }
+
+        *::-webkit-scrollbar-track,
+        *::-webkit-scrollbar-corner {
             background: transparent;
         }
 
-        ::-webkit-scrollbar-thumb {
-            background: rgba(148, 163, 184, 0.28);
+        *::-webkit-scrollbar-thumb {
+            background: transparent;
             border-radius: 999px;
-            transition: background 0.55s ease;
+            transition: background 0.3s ease;
         }
 
-        ::-webkit-scrollbar-thumb:hover {
-            background: var(--accent-color);
+        *:hover::-webkit-scrollbar-thumb,
+        *.is-scrolling::-webkit-scrollbar-thumb {
+            background: rgba(100, 116, 139, 0.34);
+        }
+
+        .dark-theme *:hover::-webkit-scrollbar-thumb,
+        .dark-theme *.is-scrolling::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.32);
+        }
+
+        *::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-color) !important;
+        }
+
+        @supports not selector(::-webkit-scrollbar) {
+            * {
+                scrollbar-width: thin;
+                scrollbar-color: transparent transparent;
+            }
+
+            *:hover,
+            *.is-scrolling {
+                scrollbar-color: rgba(100, 116, 139, 0.34) transparent;
+            }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -13149,7 +13175,22 @@
                 </head>
                 <body>
                     ${html}
-                </body>
+                    <script id="modern-scrollbar-script">
+        (function () {
+            const timers = new WeakMap();
+            document.addEventListener('scroll', (e) => {
+                const target = e.target === document ? document.documentElement : e.target;
+                if (!target || !target.classList) return;
+                target.classList.add('is-scrolling');
+                const prev = timers.get(target);
+                if (prev) clearTimeout(prev);
+                timers.set(target, setTimeout(() => {
+                    target.classList.remove('is-scrolling');
+                }, 850));
+            }, { capture: true, passive: true });
+        })();
+    </script>
+</body>
                 </html>
             `;
             doc.write(baseTemplate);
@@ -19926,6 +19967,21 @@ Do not include headings, numbering, or explanation. Output only the 4 raw remark
             if (window.lucide && typeof lucide.createIcons === 'function') {
                 lucide.createIcons({ root: el.tab });
             }
+        })();
+    </script>
+    <script id="modern-scrollbar-script">
+        (function () {
+            const timers = new WeakMap();
+            document.addEventListener('scroll', (e) => {
+                const target = e.target === document ? document.documentElement : e.target;
+                if (!target || !target.classList) return;
+                target.classList.add('is-scrolling');
+                const prev = timers.get(target);
+                if (prev) clearTimeout(prev);
+                timers.set(target, setTimeout(() => {
+                    target.classList.remove('is-scrolling');
+                }, 850));
+            }, { capture: true, passive: true });
         })();
     </script>
 </body>
