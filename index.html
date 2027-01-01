@@ -13175,22 +13175,7 @@
                 </head>
                 <body>
                     ${html}
-                    <script id="modern-scrollbar-script">
-        (function () {
-            const timers = new WeakMap();
-            document.addEventListener('scroll', (e) => {
-                const target = e.target === document ? document.documentElement : e.target;
-                if (!target || !target.classList) return;
-                target.classList.add('is-scrolling');
-                const prev = timers.get(target);
-                if (prev) clearTimeout(prev);
-                timers.set(target, setTimeout(() => {
-                    target.classList.remove('is-scrolling');
-                }, 850));
-            }, { capture: true, passive: true });
-        })();
-    </script>
-</body>
+                </body>
                 </html>
             `;
             doc.write(baseTemplate);
