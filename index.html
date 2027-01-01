@@ -2839,10 +2839,162 @@
                 position: relative;
                 z-index: 10;
                 height: 100%;
+                transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                    min-width 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                    max-width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
             }
 
             .app-sidebar-panel.collapsed {
+                width: 72px !important;
+                min-width: 72px !important;
+                max-width: 72px !important;
+                overflow: visible !important;
+            }
+
+            .app-sidebar-panel.collapsed .hero {
+                padding: 1.1rem 0.5rem !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+            }
+
+            .app-sidebar-panel.collapsed .hero > div {
+                justify-content: center !important;
+                margin-bottom: 0 !important;
+                gap: 0 !important;
+            }
+
+            .app-sidebar-panel.collapsed .hero img {
+                height: 30px !important;
+                width: 30px !important;
+                border-radius: 8px !important;
+                transition: transform 0.2s ease;
+            }
+
+            .app-sidebar-panel.collapsed .hero h1,
+            .app-sidebar-panel.collapsed .hero p {
                 display: none !important;
+            }
+
+            .app-sidebar-panel.collapsed .sidebar-search-wrap {
+                padding: 0.65rem 0 !important;
+                justify-content: center !important;
+                cursor: pointer;
+            }
+
+            .app-sidebar-panel.collapsed .sidebar-search-wrap input {
+                display: none !important;
+            }
+
+            .app-sidebar-panel.collapsed .sidebar-search-wrap .search-icon {
+                position: static !important;
+                width: 18px !important;
+                height: 18px !important;
+                padding: 10px;
+                box-sizing: content-box;
+                border-radius: 12px;
+                background: var(--input-bg);
+                border: 1px solid var(--border-color);
+                color: var(--text-secondary);
+                pointer-events: auto !important;
+                cursor: pointer;
+                transition: var(--transition);
+            }
+
+            .app-sidebar-panel.collapsed .sidebar-search-wrap:hover .search-icon {
+                color: var(--accent-color);
+                border-color: var(--accent-color);
+                background: var(--accent-alpha);
+            }
+
+            .app-sidebar-panel.collapsed .converter-tabs {
+                padding: 0.65rem 0.5rem !important;
+                align-items: center !important;
+                gap: 0.35rem !important;
+                scrollbar-width: none;
+            }
+
+            .app-sidebar-panel.collapsed .converter-tabs::-webkit-scrollbar {
+                display: none;
+            }
+
+            .app-sidebar-panel.collapsed .tab-btn {
+                width: 44px !important;
+                height: 44px !important;
+                min-height: 44px !important;
+                padding: 0 !important;
+                font-size: 0 !important;
+                line-height: 0 !important;
+                gap: 0 !important;
+                justify-content: center !important;
+                align-items: center !important;
+                border-radius: 13px !important;
+                transform: none !important;
+                flex-shrink: 0 !important;
+            }
+
+            .app-sidebar-panel.collapsed .tab-btn:hover:not(.active),
+            .app-sidebar-panel.collapsed .tab-btn.active {
+                transform: none !important;
+            }
+
+            .app-sidebar-panel.collapsed .tab-btn i,
+            .app-sidebar-panel.collapsed .tab-btn svg {
+                width: 19px !important;
+                height: 19px !important;
+                margin: 0 !important;
+                flex-shrink: 0 !important;
+            }
+
+            .app-sidebar-panel.collapsed .app-sidebar-footer {
+                flex-direction: column !important;
+                margin: 8px 10px 10px 10px !important;
+                padding: 4px !important;
+                gap: 2px !important;
+            }
+
+            .app-sidebar-panel.collapsed .app-sidebar-footer .icon-btn {
+                width: 100% !important;
+                height: 38px !important;
+            }
+
+            .app-sidebar-panel.collapsed .app-sidebar-footer #desktop-history-btn::after {
+                right: 22% !important;
+                left: 22% !important;
+                top: auto !important;
+                bottom: 0 !important;
+                width: auto !important;
+                height: 1px !important;
+            }
+
+            .app-sidebar-panel.collapsed .app-sidebar-resizer {
+                display: none !important;
+            }
+
+            .sidebar-rail-tooltip {
+                position: fixed;
+                z-index: 9999;
+                padding: 6px 11px;
+                border-radius: 9px;
+                background: var(--surface-glass-strong, #0f172a);
+                color: var(--text-primary);
+                border: 1px solid var(--border-strong);
+                box-shadow: 0 10px 26px rgba(15, 23, 42, 0.16);
+                backdrop-filter: blur(12px);
+                -webkit-backdrop-filter: blur(12px);
+                font-size: 0.78rem;
+                font-weight: 600;
+                letter-spacing: 0.01em;
+                white-space: nowrap;
+                pointer-events: none;
+                opacity: 0;
+                transform: translate(-4px, -50%);
+                transition: opacity 0.14s ease, transform 0.14s ease;
+            }
+
+            .sidebar-rail-tooltip.visible {
+                opacity: 1;
+                transform: translate(0, -50%);
             }
 
             .app-main-workspace {
@@ -8050,6 +8202,15 @@
                                             <button type="button" class="bg-option-btn idcm-layout-btn active" data-idcm-orient="portrait">Portrait</button>
                                             <button type="button" class="bg-option-btn idcm-layout-btn" data-idcm-orient="landscape">Landscape</button>
                                         </div>
+                                    </div>
+
+                                    <div class="control-group">
+                                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                                            <label class="idcm-label" style="margin-bottom:0;" for="idcm-scale-slider">Size</label>
+                                            <span id="idcm-scale-val" style="font-size:0.78rem; font-weight:600; color:var(--text-primary);">100%</span>
+                                        </div>
+                                        <input type="range" id="idcm-scale-slider" min="30" max="120" value="100" step="1"
+                                            style="width:100%; cursor:pointer;">
                                     </div>
 
                                     <div class="control-group">
@@ -17920,19 +18081,83 @@ Do not include headings, numbering, or explanation. Output only the 4 raw remark
             }
         }
 
-        // Toggle Sidebar visibility (hide/unhide)
+        // Toggle Sidebar icon-rail mode (full <-> compact icons-only)
         let isSidebarCollapsed = localStorage.getItem('sidebar-collapsed') === 'true';
+
+        const railTooltip = document.createElement('div');
+        railTooltip.className = 'sidebar-rail-tooltip';
+        document.body.appendChild(railTooltip);
+
+        function showRailTooltip(target, text) {
+            if (!isSidebarCollapsed || !text || window.innerWidth <= 1024) return;
+            const rect = target.getBoundingClientRect();
+            railTooltip.textContent = text;
+            railTooltip.style.left = `${rect.right + 12}px`;
+            railTooltip.style.top = `${rect.top + rect.height / 2}px`;
+            railTooltip.classList.add('visible');
+        }
+
+        function hideRailTooltip() {
+            railTooltip.classList.remove('visible');
+        }
+
+        document.querySelectorAll('.converter-tabs .tab-btn').forEach(btn => {
+            const label = btn.textContent.replace(/\s+/g, ' ').trim();
+            btn.dataset.railLabel = label;
+            btn.addEventListener('mouseenter', () => showRailTooltip(btn, label));
+            btn.addEventListener('mouseleave', hideRailTooltip);
+            btn.addEventListener('focus', () => showRailTooltip(btn, label));
+            btn.addEventListener('blur', hideRailTooltip);
+        });
+
+        const sidebarSearchForm = document.querySelector('.sidebar-search-wrap');
+        if (sidebarSearchForm) {
+            sidebarSearchForm.addEventListener('click', () => {
+                if (!isSidebarCollapsed || window.innerWidth <= 1024) return;
+                isSidebarCollapsed = false;
+                localStorage.setItem('sidebar-collapsed', 'false');
+                updateSidebarCollapseState();
+                hideRailTooltip();
+                setTimeout(() => {
+                    const input = document.getElementById('sidebar-search-input');
+                    if (input) {
+                        input.removeAttribute('readonly');
+                        input.focus();
+                    }
+                }, 220);
+            });
+            sidebarSearchForm.addEventListener('mouseenter', () => showRailTooltip(sidebarSearchForm, 'Search tools'));
+            sidebarSearchForm.addEventListener('mouseleave', hideRailTooltip);
+        }
+
+        const railHistoryBtn = document.getElementById('desktop-history-btn');
+        const railThemeBtn = document.getElementById('desktop-theme-toggle');
+        if (railHistoryBtn) {
+            railHistoryBtn.addEventListener('mouseenter', () => showRailTooltip(railHistoryBtn, 'History'));
+            railHistoryBtn.addEventListener('mouseleave', hideRailTooltip);
+        }
+        if (railThemeBtn) {
+            railThemeBtn.addEventListener('mouseenter', () => showRailTooltip(railThemeBtn, 'Toggle Theme'));
+            railThemeBtn.addEventListener('mouseleave', hideRailTooltip);
+        }
 
         function updateSidebarCollapseState() {
             if (!sidebar) return;
+            hideRailTooltip();
             if (isSidebarCollapsed) {
                 sidebar.classList.add('collapsed');
                 if (toggleBtn) {
+                    toggleBtn.title = 'Expand Sidebar';
                     toggleBtn.innerHTML = '<i data-lucide="sidebar" style="transform: scaleX(-1); width: 14px; height: 14px;"></i>';
                 }
             } else {
                 sidebar.classList.remove('collapsed');
+                const savedWidth = localStorage.getItem('sidebar-width');
+                if (savedWidth && window.innerWidth > 1024) {
+                    sidebar.style.width = savedWidth;
+                }
                 if (toggleBtn) {
+                    toggleBtn.title = 'Collapse Sidebar';
                     toggleBtn.innerHTML = '<i data-lucide="sidebar" style="width: 14px; height: 14px;"></i>';
                 }
             }
@@ -18333,9 +18558,10 @@ Do not include headings, numbering, or explanation. Output only the 4 raw remark
                 layout: 'vertical', // 'vertical' | 'horizontal'
                 pageSize: 'a4',
                 orientation: 'portrait', // 'portrait' | 'landscape'
+                scale: 1, // 0.30 .. 1.20 global scale applied to both sides
                 selected: null, // 'front' | 'back' | null
                 sides: {
-                    front: null, // { url, img, natW, natH, x, y, w, h, rotation } (coords normalized 0..1 of page)
+                    front: null, // { url, img, natW, natH, x, y, w, h, baseW, baseH, rotation }
                     back: null
                 }
             };
@@ -18361,6 +18587,8 @@ Do not include headings, numbering, or explanation. Output only the 4 raw remark
                 sizeTrigger: document.getElementById('idcm-size-trigger'),
                 sizeValue: document.getElementById('idcm-size-value'),
                 sizeOptions: document.getElementById('idcm-size-options'),
+                scaleSlider: document.getElementById('idcm-scale-slider'),
+                scaleVal: document.getElementById('idcm-scale-val'),
                 rotateBtn: document.getElementById('idcm-rotate-btn'),
                 swapBtn: document.getElementById('idcm-swap-btn'),
                 resetBtn: document.getElementById('idcm-reset-btn'),
@@ -18494,13 +18722,41 @@ Do not include headings, numbering, or explanation. Output only the 4 raw remark
                     fitHMm = fitWMm / aspect;
                 }
 
-                side.w = fitWMm / page.w;
-                side.h = fitHMm / page.h;
+                side.baseW = fitWMm / page.w;
+                side.baseH = fitHMm / page.h;
+                side.w = side.baseW * state.scale;
+                side.h = side.baseH * state.scale;
                 side.x = cellX + cellW / 2;
                 side.y = cellY + cellH / 2;
             }
 
-            function refitAllSides() {
+            function syncScaleSliderUI() {
+                const pct = Math.round(state.scale * 100);
+                if (el.scaleSlider) el.scaleSlider.value = String(pct);
+                if (el.scaleVal) el.scaleVal.textContent = `${pct}%`;
+            }
+
+            function applyGlobalScale(nextScale) {
+                state.scale = nextScale;
+                syncScaleSliderUI();
+                ['front', 'back'].forEach(sideKey => {
+                    const side = state.sides[sideKey];
+                    if (!side) return;
+                    if (!side.baseW || !side.baseH) {
+                        side.baseW = side.w;
+                        side.baseH = side.h;
+                    }
+                    side.w = side.baseW * state.scale;
+                    side.h = side.baseH * state.scale;
+                });
+                renderPreview();
+            }
+
+            function refitAllSides(resetScale = false) {
+                if (resetScale) {
+                    state.scale = 1;
+                    syncScaleSliderUI();
+                }
                 if (state.sides.front) computeSmartSlotLayout('front');
                 if (state.sides.back) computeSmartSlotLayout('back');
             }
@@ -18783,6 +19039,8 @@ Do not include headings, numbering, or explanation. Output only the 4 raw remark
 
                     side.w = newW / dragCtx.sheetW;
                     side.h = newH / dragCtx.sheetH;
+                    side.baseW = side.w / state.scale;
+                    side.baseH = side.h / state.scale;
                     side.x = newCX / dragCtx.sheetW;
                     side.y = newCY / dragCtx.sheetH;
                     renderPreview();
@@ -18962,6 +19220,8 @@ Do not include headings, numbering, or explanation. Output only the 4 raw remark
                 state.sides.front = null;
                 state.sides.back = null;
                 state.selected = null;
+                state.scale = 1;
+                syncScaleSliderUI();
                 updateUI();
             });
 
@@ -19040,8 +19300,15 @@ Do not include headings, numbering, or explanation. Output only the 4 raw remark
                 updateUI();
             });
 
+            if (el.scaleSlider) {
+                el.scaleSlider.addEventListener('input', (e) => {
+                    const pct = Number(e.target.value) || 100;
+                    applyGlobalScale(pct / 100);
+                });
+            }
+
             el.resetBtn.addEventListener('click', () => {
-                refitAllSides();
+                refitAllSides(true);
                 updateUI();
             });
 
