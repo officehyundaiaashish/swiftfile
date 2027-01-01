@@ -11090,18 +11090,19 @@
                 const currentImgSrc = bgPreviewImg.src;
 
                 if (mode === 'api') {
-                    // API Mode: compress silently and route through server-side /api/remove-bg proxy
+                    // API Mode: compress silently to JPEG (<1 MB) so it stays well under Vercel's 4.5 MB body limit
                     const img = new Image();
+                    img.crossOrigin = 'anonymous';
                     img.src = currentImgSrc;
-                    await new Promise(r => img.onload = r);
-                    const canvas = document.createElement('canvas');
-                    const maxDim = 1600;
-                    const scale = Math.max(img.width, img.height) > maxDim ? (maxDim / Math.max(img.width, img.height)) : 1;
-                    canvas.width = Math.max(1, Math.round(img.width * scale));
-                    canvas.height = Math.max(1, Math.round(img.height * scale));
-                    const ctx = canvas.getContext('2d');
-                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-                    const dataUrl = canvas.toDataURL('image/png');
+                    await new Promise((resolve, reject) => {
+                        img.onload = resolve;
+                        img.onerror = reject;
+                    });
+                    const dataUrl = window.SwiftCompress.compressCanvasToDataUrl(img, {
+                        maxEdge: 1600,
+                        quality: 0.82,
+                        softLimitChars: 900 * 1024
+                    });
 
                     const removeBgEndpoint = window.location.hostname.includes('vercel.app')
                         ? '/api/remove-bg'
@@ -11114,8 +11115,14 @@
                     });
 
                     if (!apiResponse.ok) {
-                        const error = await apiResponse.json().catch(() => ({}));
-                        throw new Error(error.error || 'API Error');
+                        const raw = await apiResponse.text().catch(() => '');
+                        let msg = '';
+                        try {
+                            msg = JSON.parse(raw).error || '';
+                        } catch {
+                            msg = raw.slice(0, 120);
+                        }
+                        throw new Error(msg || `HTTP ${apiResponse.status}`);
                     }
                     blob = await apiResponse.blob();
                 } else {

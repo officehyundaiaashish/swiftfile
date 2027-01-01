@@ -1,4 +1,4 @@
-const CACHE_NAME = 'swiftfile-v30';
+const CACHE_NAME = 'swiftfile-v31';
 const ASSETS = [
   './',
   './index.html',
