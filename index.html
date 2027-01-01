@@ -7786,15 +7786,29 @@
 
                     <!-- ID Card Merge Section -->
                     <style id="idcm-styles">
+                        #id-card-merge,
+                        #id-card-merge * {
+                            box-sizing: border-box;
+                        }
+
+                        #id-card-merge.active {
+                            display: flex !important;
+                            flex-direction: column;
+                            height: calc(100dvh - 58px);
+                            min-height: 0;
+                            overflow: hidden;
+                        }
+
                         #id-card-merge .idcm-upload-grid {
                             display: grid;
                             grid-template-columns: repeat(2, minmax(0, 1fr));
                             gap: 1.25rem;
                             width: 100%;
+                            margin: auto 0;
                         }
 
                         #id-card-merge .idcm-drop-slot {
-                            padding: 2.5rem 1.5rem;
+                            padding: 2.25rem 1.5rem;
                             min-height: 220px;
                             display: flex;
                             flex-direction: column;
@@ -7812,27 +7826,46 @@
                             transform: translateY(-2px);
                         }
 
+                        #id-card-merge .preview-container:not(.hidden) {
+                            display: flex;
+                            flex-direction: column;
+                            flex: 1;
+                            min-height: 0;
+                            overflow: hidden;
+                            margin: 0 !important;
+                            padding: 0 !important;
+                        }
+
                         #id-card-merge .preview-header {
-                            margin-bottom: 6px;
-                            padding: 0;
+                            display: flex;
+                            align-items: center;
+                            justify-content: space-between;
+                            flex-shrink: 0;
+                            padding: 8px 16px !important;
+                            margin: 0 0 10px 0 !important;
+                            min-height: 0 !important;
+                            border-radius: 14px !important;
                         }
 
                         #id-card-merge .idcm-tool-layout {
+                            flex: 1;
+                            min-height: 0;
                             display: grid;
-                            grid-template-columns: minmax(0, 1fr) 268px;
-                            gap: 1rem;
-                            margin-top: 0.45rem;
+                            grid-template-columns: minmax(0, 1fr) 304px;
+                            gap: 12px;
+                            margin: 0 !important;
                             align-items: stretch;
+                            overflow: hidden;
                         }
 
                         #id-card-merge .idcm-stage-box {
                             background: var(--input-bg);
                             border: 1px solid var(--border-color);
-                            border-radius: 16px;
-                            height: calc(100dvh - 155px);
-                            min-height: 360px;
-                            max-height: 700px;
-                            padding: 14px;
+                            border-radius: 18px;
+                            height: 100% !important;
+                            min-height: 0 !important;
+                            max-height: none !important;
+                            padding: 14px !important;
                             display: flex;
                             align-items: center;
                             justify-content: center;
@@ -7843,28 +7876,40 @@
                         }
 
                         #id-card-merge .bg-controls-panel {
-                            padding: 12px 14px !important;
-                            display: flex;
-                            flex-direction: column;
-                            gap: 0.6rem;
-                            border-radius: 16px;
+                            width: 100% !important;
+                            min-width: 0 !important;
+                            height: 100%;
+                            padding: 14px !important;
+                            display: flex !important;
+                            flex-direction: column !important;
+                            gap: 10px !important;
+                            border-radius: 18px !important;
+                            border: 1px solid var(--border-color) !important;
+                            background: var(--surface-color) !important;
+                            overflow-y: auto;
+                            overflow-x: hidden;
+                        }
+
+                        .dark-theme #id-card-merge .bg-controls-panel {
+                            background: var(--surface-glass-strong) !important;
                         }
 
                         #id-card-merge .bg-controls-panel .control-group {
-                            margin-bottom: 0 !important;
+                            margin: 0 !important;
+                            min-width: 0;
                         }
 
                         #id-card-merge .idcm-page-sheet {
                             position: relative;
                             background: #ffffff;
-                            box-shadow: 0 18px 45px rgba(15, 23, 42, 0.14), 0 2px 8px rgba(15, 23, 42, 0.06);
+                            box-shadow: 0 14px 36px rgba(15, 23, 42, 0.14), 0 2px 6px rgba(15, 23, 42, 0.06);
                             border-radius: 3px;
                             overflow: hidden;
-                            transition: box-shadow 0.25s ease;
+                            flex-shrink: 0;
                         }
 
                         .dark-theme #id-card-merge .idcm-page-sheet {
-                            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+                            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
                         }
 
                         #id-card-merge .idcm-card-item {
@@ -7972,32 +8017,40 @@
                             transform: translateY(-0.5px);
                         }
 
-                        #id-card-merge .idcm-slot-pills {
+                        #id-card-merge .idcm-slot-pills,
+                        #id-card-merge .idcm-layout-grid {
                             display: grid;
-                            grid-template-columns: repeat(2, 1fr);
-                            gap: 8px;
+                            grid-template-columns: repeat(2, minmax(0, 1fr));
+                            gap: 6px;
+                            width: 100%;
                         }
 
-                        #id-card-merge .idcm-slot-pill {
+                        #id-card-merge .idcm-slot-pill,
+                        #id-card-merge .idcm-layout-btn {
                             display: flex;
                             align-items: center;
                             justify-content: center;
                             gap: 6px;
-                            height: 36px;
-                            padding: 0 10px;
+                            height: 34px;
+                            min-width: 0;
+                            padding: 0 8px;
                             border-radius: 10px;
                             border: 1px solid var(--border-color);
                             background: var(--input-bg);
                             color: var(--text-primary);
-                            font-size: 0.8rem;
+                            font-size: 0.77rem;
                             font-weight: 600;
+                            white-space: nowrap;
+                            overflow: hidden;
                             cursor: pointer;
                             transition: var(--transition);
                         }
 
-                        #id-card-merge .idcm-slot-pill:hover {
+                        #id-card-merge .idcm-slot-pill:hover,
+                        #id-card-merge .idcm-layout-btn:hover:not(.active) {
                             border-color: var(--accent-color);
                             color: var(--accent-color);
+                            background: var(--accent-alpha);
                         }
 
                         #id-card-merge .idcm-slot-pill.loaded {
@@ -8006,27 +8059,46 @@
                             color: var(--accent-color);
                         }
 
-                        #id-card-merge .idcm-layout-grid {
-                            display: grid;
-                            grid-template-columns: repeat(2, 1fr);
-                            gap: 8px;
-                        }
-
-                        #id-card-merge .idcm-layout-btn {
-                            display: flex;
-                            align-items: center;
-                            justify-content: center;
-                            gap: 8px;
-                            height: 40px;
-                            padding: 0 10px;
-                            font-size: 0.8rem;
-                            font-weight: 600;
+                        #id-card-merge .idcm-layout-btn.active {
+                            background: var(--surface-color);
+                            color: var(--accent-color);
+                            border-color: var(--accent-color);
+                            box-shadow: 0 2px 8px rgba(59, 99, 246, 0.14);
                         }
 
                         #id-card-merge .idcm-actions-row {
                             display: grid;
-                            grid-template-columns: repeat(4, 1fr);
+                            grid-template-columns: repeat(4, minmax(0, 1fr));
                             gap: 6px;
+                            width: 100%;
+                        }
+
+                        #id-card-merge .idcm-actions-row .bg-option-btn {
+                            display: flex;
+                            flex-direction: column;
+                            align-items: center;
+                            justify-content: center;
+                            gap: 3px;
+                            height: 48px;
+                            min-width: 0;
+                            padding: 4px 2px;
+                            border-radius: 11px;
+                            border: 1px solid var(--border-color);
+                            background: var(--input-bg);
+                            color: var(--text-primary);
+                            font-size: 0.69rem;
+                            font-weight: 600;
+                            line-height: 1.1;
+                            white-space: nowrap;
+                            overflow: hidden;
+                            cursor: pointer;
+                            transition: var(--transition);
+                        }
+
+                        #id-card-merge .idcm-actions-row .bg-option-btn:hover {
+                            border-color: var(--accent-color);
+                            background: var(--accent-alpha);
+                            color: var(--accent-color);
                         }
 
                         #id-card-merge .idcm-crop-modal {
@@ -8125,44 +8197,23 @@
                             border-radius: 10px;
                         }
 
-                        #id-card-merge .idcm-actions-row .bg-option-btn {
-                            height: 31px;
-                            display: flex;
-                            align-items: center;
-                            justify-content: center;
-                            gap: 4px;
-                            font-size: 0.74rem;
-                            font-weight: 600;
-                            padding: 0 6px;
-                        }
-
-                        #id-card-merge .idcm-slot-pill {
-                            height: 32px;
-                            font-size: 0.76rem;
-                        }
-
-                        #id-card-merge .idcm-layout-btn {
-                            height: 34px;
-                            font-size: 0.76rem;
-                            gap: 6px;
-                            padding: 0 8px;
-                        }
-
                         #id-card-merge .idcm-download-stack {
                             display: flex;
                             flex-direction: column;
-                            gap: 6px;
+                            gap: 7px;
                             margin-top: auto;
-                            padding-top: 0.65rem;
+                            padding-top: 10px;
                             border-top: 1px solid var(--border-color);
+                            flex-shrink: 0;
                         }
 
                         #id-card-merge #idcm-download-pdf {
-                            height: 36px;
-                            min-height: 36px;
+                            height: 38px;
+                            min-height: 38px;
                             padding: 0 12px;
-                            font-size: 0.84rem;
+                            font-size: 0.85rem;
                             border-radius: 11px;
+                            margin: 0 !important;
                         }
 
                         #id-card-merge .idcm-secondary-dl {
@@ -8196,7 +8247,7 @@
 
                         #id-card-merge .idcm-label {
                             display: block;
-                            font-size: 0.69rem;
+                            font-size: 0.68rem;
                             font-weight: 700;
                             color: var(--text-secondary);
                             margin-bottom: 5px;
@@ -8210,9 +8261,16 @@
                         }
 
                         @media (max-width: 768px) {
+                            #id-card-merge.active {
+                                height: calc(100dvh - 136px);
+                                min-height: 0;
+                                overflow: hidden;
+                            }
+
                             #id-card-merge .idcm-upload-grid {
                                 grid-template-columns: 1fr;
                                 gap: 0.75rem;
+                                margin: auto 0;
                             }
 
                             #id-card-merge .idcm-drop-slot {
@@ -8221,31 +8279,39 @@
                             }
 
                             #id-card-merge .preview-header {
-                                margin-bottom: 4px !important;
+                                padding: 6px 12px !important;
+                                margin-bottom: 6px !important;
                                 font-size: 0.8rem;
                             }
 
                             #id-card-merge .idcm-tool-layout {
-                                grid-template-columns: 1fr !important;
-                                gap: 0.55rem !important;
-                                margin-top: 0.3rem !important;
+                                display: flex !important;
+                                flex-direction: column !important;
+                                gap: 8px !important;
+                                flex: 1;
+                                min-height: 0;
+                                overflow: hidden;
                             }
 
                             #id-card-merge .idcm-stage-box {
-                                height: clamp(225px, 40dvh, 330px) !important;
-                                min-height: 0 !important;
+                                flex: 1 1 auto !important;
+                                height: auto !important;
+                                min-height: 160px !important;
                                 max-height: none !important;
                                 padding: 8px !important;
                                 border-radius: 14px;
                             }
 
                             #id-card-merge .bg-controls-panel {
+                                flex: 0 0 auto !important;
+                                height: auto !important;
                                 padding: 9px 10px !important;
-                                gap: 7px 8px !important;
+                                gap: 6px 8px !important;
                                 border-radius: 14px !important;
                                 display: grid !important;
-                                grid-template-columns: 1fr 1fr !important;
+                                grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
                                 align-items: end;
+                                overflow: hidden;
                             }
 
                             #id-card-merge .bg-controls-panel .idcm-span-2 {
@@ -8253,17 +8319,22 @@
                             }
 
                             #id-card-merge .idcm-label {
-                                font-size: 0.64rem;
+                                font-size: 0.63rem;
                                 margin-bottom: 3px;
                             }
 
                             #id-card-merge .idcm-slot-pill,
                             #id-card-merge .idcm-layout-btn,
-                            #id-card-merge .idcm-actions-row .bg-option-btn,
                             #id-card-merge .custom-select-trigger {
                                 height: 30px !important;
                                 font-size: 0.72rem !important;
                                 padding: 0 6px !important;
+                            }
+
+                            #id-card-merge .idcm-actions-row .bg-option-btn {
+                                height: 40px !important;
+                                font-size: 0.65rem !important;
+                                gap: 2px;
                             }
 
                             #id-card-merge .idcm-download-stack {
@@ -8277,8 +8348,8 @@
 
                             #id-card-merge #idcm-download-pdf,
                             #id-card-merge .idcm-secondary-dl {
-                                height: 35px !important;
-                                min-height: 35px !important;
+                                height: 36px !important;
+                                min-height: 36px !important;
                                 font-size: 0.78rem !important;
                                 padding: 0 8px !important;
                             }
@@ -19018,9 +19089,10 @@ Do not include headings, numbering, or explanation. Output only the 4 raw remark
 
             function updateSheetSize() {
                 const page = getPageDimsMm();
+                const rect = el.stageBox.getBoundingClientRect();
                 const pad = window.innerWidth <= 768 ? 16 : 28;
-                const boxW = Math.max(160, el.stageBox.clientWidth - pad);
-                const boxH = Math.max(180, el.stageBox.clientHeight - pad);
+                const boxW = Math.max(140, rect.width - pad);
+                const boxH = Math.max(140, rect.height - pad);
                 const ratio = page.w / page.h;
 
                 let dispW, dispH;
@@ -19032,8 +19104,8 @@ Do not include headings, numbering, or explanation. Output only the 4 raw remark
                     dispH = dispW / ratio;
                 }
 
-                el.pageSheet.style.width = `${Math.round(dispW)}px`;
-                el.pageSheet.style.height = `${Math.round(dispH)}px`;
+                el.pageSheet.style.width = `${Math.floor(dispW)}px`;
+                el.pageSheet.style.height = `${Math.floor(dispH)}px`;
             }
 
             function getEmptySlotRect(sideKey) {
@@ -19159,6 +19231,11 @@ Do not include headings, numbering, or explanation. Output only the 4 raw remark
 
             function updateUI() {
                 renderPreview();
+                requestAnimationFrame(() => {
+                    if (!el.previewContainer.classList.contains('hidden')) {
+                        renderPreview();
+                    }
+                });
             }
 
             function hideSnapLines() {
