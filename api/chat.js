@@ -14,9 +14,14 @@ export default async function handler(req, res) {
   }
 
   const GROQ_API_KEY = process.env.GROQ_API_KEY;
+  const GROQ_MODEL = process.env.GROQ_MODEL;
 
   if (!GROQ_API_KEY) {
     return res.status(500).json({ error: 'Server misconfigured: API key not set.' });
+  }
+
+  if (!GROQ_MODEL) {
+    return res.status(500).json({ error: 'Server misconfigured: GROQ_MODEL not set.' });
   }
 
   try {
@@ -36,7 +41,7 @@ export default async function handler(req, res) {
         'Authorization': `Bearer ${GROQ_API_KEY}`
       },
       body: JSON.stringify({
-        model: 'openai/gpt-oss-120b',
+        model: GROQ_MODEL,
         messages: trimmedMessages,
         max_tokens: 4096
       })
