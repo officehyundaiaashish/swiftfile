@@ -11050,10 +11050,7 @@
             }
         });
 
-        // The Module Script for AI Removal (Using remove.bg API & RemBG Fallback)
-        const apiKey = 'G7T3sbFLnY8q78MsycdKaeJC';
-
-        // Load RemBG Fallback Engine
+        // Load RemBG Fallback Engine (remove.bg API key lives strictly server-side in /api/remove-bg)
         let rembgEngine = null;
         async function getRemBG() {
             if (rembgEngine) return rembgEngine;
@@ -11093,31 +11090,32 @@
                 const currentImgSrc = bgPreviewImg.src;
 
                 if (mode === 'api') {
-                    // API Mode: Normalize to PNG
+                    // API Mode: compress silently and route through server-side /api/remove-bg proxy
                     const img = new Image();
                     img.src = currentImgSrc;
                     await new Promise(r => img.onload = r);
                     const canvas = document.createElement('canvas');
-                    canvas.width = img.width;
-                    canvas.height = img.height;
+                    const maxDim = 1600;
+                    const scale = Math.max(img.width, img.height) > maxDim ? (maxDim / Math.max(img.width, img.height)) : 1;
+                    canvas.width = Math.max(1, Math.round(img.width * scale));
+                    canvas.height = Math.max(1, Math.round(img.height * scale));
                     const ctx = canvas.getContext('2d');
-                    ctx.drawImage(img, 0, 0);
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
                     const dataUrl = canvas.toDataURL('image/png');
-                    blob = await (await fetch(dataUrl)).blob();
 
-                    const formData = new FormData();
-                    formData.append('image_file', blob);
-                    formData.append('size', 'auto');
+                    const removeBgEndpoint = window.location.hostname.includes('vercel.app')
+                        ? '/api/remove-bg'
+                        : 'https://swiftfile.vercel.app/api/remove-bg';
 
-                    const apiResponse = await fetch('https://api.remove.bg/v1.0/removebg', {
+                    const apiResponse = await fetch(removeBgEndpoint, {
                         method: 'POST',
-                        headers: { 'X-Api-Key': apiKey },
-                        body: formData
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ image_base64: dataUrl })
                     });
 
                     if (!apiResponse.ok) {
-                        const error = await apiResponse.json();
-                        throw new Error(error.errors[0].title || 'API Error');
+                        const error = await apiResponse.json().catch(() => ({}));
+                        throw new Error(error.error || 'API Error');
                     }
                     blob = await apiResponse.blob();
                 } else {
