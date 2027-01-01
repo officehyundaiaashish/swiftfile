@@ -7812,20 +7812,27 @@
                             transform: translateY(-2px);
                         }
 
+                        #id-card-merge .preview-header {
+                            margin-bottom: 6px;
+                            padding: 0;
+                        }
+
                         #id-card-merge .idcm-tool-layout {
                             display: grid;
-                            grid-template-columns: 1fr 300px;
-                            gap: 1.75rem;
-                            margin-top: 1rem;
-                            align-items: start;
+                            grid-template-columns: minmax(0, 1fr) 268px;
+                            gap: 1rem;
+                            margin-top: 0.45rem;
+                            align-items: stretch;
                         }
 
                         #id-card-merge .idcm-stage-box {
                             background: var(--input-bg);
                             border: 1px solid var(--border-color);
-                            border-radius: 18px;
-                            min-height: 540px;
-                            padding: 24px;
+                            border-radius: 16px;
+                            height: calc(100dvh - 155px);
+                            min-height: 360px;
+                            max-height: 700px;
+                            padding: 14px;
                             display: flex;
                             align-items: center;
                             justify-content: center;
@@ -7833,6 +7840,18 @@
                             overflow: hidden;
                             user-select: none;
                             touch-action: none;
+                        }
+
+                        #id-card-merge .bg-controls-panel {
+                            padding: 12px 14px !important;
+                            display: flex;
+                            flex-direction: column;
+                            gap: 0.6rem;
+                            border-radius: 16px;
+                        }
+
+                        #id-card-merge .bg-controls-panel .control-group {
+                            margin-bottom: 0 !important;
                         }
 
                         #id-card-merge .idcm-page-sheet {
@@ -8006,28 +8025,144 @@
 
                         #id-card-merge .idcm-actions-row {
                             display: grid;
-                            grid-template-columns: repeat(3, 1fr);
-                            gap: 8px;
+                            grid-template-columns: repeat(4, 1fr);
+                            gap: 6px;
                         }
 
-                        #id-card-merge .idcm-actions-row .bg-option-btn {
-                            height: 36px;
+                        #id-card-merge .idcm-crop-modal {
+                            position: fixed;
+                            inset: 0;
+                            z-index: 9500;
                             display: flex;
                             align-items: center;
                             justify-content: center;
-                            gap: 5px;
-                            font-size: 0.78rem;
+                            background: rgba(15, 23, 42, 0.58);
+                            backdrop-filter: blur(8px);
+                            -webkit-backdrop-filter: blur(8px);
+                            padding: 16px;
+                            animation: dropdownFadeIn 0.2s ease;
+                        }
+
+                        #id-card-merge .idcm-crop-modal.hidden {
+                            display: none !important;
+                        }
+
+                        #id-card-merge .idcm-crop-card {
+                            width: min(640px, 100%);
+                            max-height: 90dvh;
+                            background: var(--surface-color);
+                            border: 1px solid var(--border-color);
+                            border-radius: 20px;
+                            box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28);
+                            display: flex;
+                            flex-direction: column;
+                            overflow: hidden;
+                        }
+
+                        #id-card-merge .idcm-crop-header {
+                            display: flex;
+                            align-items: center;
+                            justify-content: space-between;
+                            padding: 12px 16px;
+                            border-bottom: 1px solid var(--border-color);
+                        }
+
+                        #id-card-merge .idcm-crop-header h3 {
+                            margin: 0;
+                            font-size: 0.95rem;
+                            font-weight: 700;
+                            color: var(--text-primary);
+                        }
+
+                        #id-card-merge .idcm-crop-stage {
+                            position: relative;
+                            width: 100%;
+                            height: min(56dvh, 420px);
+                            background: #0f172a;
+                            overflow: hidden;
+                        }
+
+                        #id-card-merge .idcm-crop-stage img {
+                            display: block;
+                            max-width: 100%;
+                            max-height: 100%;
+                        }
+
+                        #id-card-merge .idcm-crop-toolbar {
+                            display: flex;
+                            align-items: center;
+                            justify-content: space-between;
+                            flex-wrap: wrap;
+                            gap: 8px;
+                            padding: 10px 16px;
+                            border-top: 1px solid var(--border-color);
+                            background: var(--surface-color);
+                        }
+
+                        #id-card-merge .idcm-ratio-pills {
+                            display: flex;
+                            align-items: center;
+                            gap: 6px;
+                        }
+
+                        #id-card-merge .idcm-ratio-pills .bg-option-btn {
+                            height: 30px;
+                            padding: 0 10px;
+                            font-size: 0.74rem;
+                            font-weight: 600;
+                        }
+
+                        #id-card-merge .idcm-crop-actions {
+                            display: flex;
+                            align-items: center;
+                            gap: 8px;
+                        }
+
+                        #id-card-merge .idcm-crop-actions button {
+                            height: 34px;
+                            padding: 0 14px;
+                            font-size: 0.82rem;
+                            border-radius: 10px;
+                        }
+
+                        #id-card-merge .idcm-actions-row .bg-option-btn {
+                            height: 31px;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            gap: 4px;
+                            font-size: 0.74rem;
                             font-weight: 600;
                             padding: 0 6px;
+                        }
+
+                        #id-card-merge .idcm-slot-pill {
+                            height: 32px;
+                            font-size: 0.76rem;
+                        }
+
+                        #id-card-merge .idcm-layout-btn {
+                            height: 34px;
+                            font-size: 0.76rem;
+                            gap: 6px;
+                            padding: 0 8px;
                         }
 
                         #id-card-merge .idcm-download-stack {
                             display: flex;
                             flex-direction: column;
-                            gap: 8px;
-                            margin-top: 1.25rem;
-                            padding-top: 1rem;
+                            gap: 6px;
+                            margin-top: auto;
+                            padding-top: 0.65rem;
                             border-top: 1px solid var(--border-color);
+                        }
+
+                        #id-card-merge #idcm-download-pdf {
+                            height: 36px;
+                            min-height: 36px;
+                            padding: 0 12px;
+                            font-size: 0.84rem;
+                            border-radius: 11px;
                         }
 
                         #id-card-merge .idcm-secondary-dl {
@@ -8035,13 +8170,13 @@
                             justify-content: center;
                             display: flex;
                             align-items: center;
-                            gap: 8px;
-                            height: 42px;
-                            border-radius: 12px;
+                            gap: 7px;
+                            height: 36px;
+                            border-radius: 11px;
                             border: 1px solid var(--border-strong);
                             background: var(--surface-color);
                             color: var(--text-primary);
-                            font-size: 0.88rem;
+                            font-size: 0.84rem;
                             font-weight: 600;
                             cursor: pointer;
                             transition: var(--transition);
@@ -8061,32 +8196,91 @@
 
                         #id-card-merge .idcm-label {
                             display: block;
-                            font-size: 0.76rem;
+                            font-size: 0.69rem;
                             font-weight: 700;
                             color: var(--text-secondary);
-                            margin-bottom: 8px;
+                            margin-bottom: 5px;
                             text-transform: uppercase;
-                            letter-spacing: 0.5px;
+                            letter-spacing: 0.45px;
                         }
 
                         #id-card-merge .custom-select-options {
-                            max-height: 240px;
+                            max-height: 220px;
                             overflow-y: auto;
                         }
 
                         @media (max-width: 768px) {
                             #id-card-merge .idcm-upload-grid {
                                 grid-template-columns: 1fr;
+                                gap: 0.75rem;
                             }
 
                             #id-card-merge .idcm-drop-slot {
-                                min-height: 160px;
-                                padding: 1.75rem 1.25rem;
+                                min-height: 132px;
+                                padding: 1.2rem 1rem;
+                            }
+
+                            #id-card-merge .preview-header {
+                                margin-bottom: 4px !important;
+                                font-size: 0.8rem;
+                            }
+
+                            #id-card-merge .idcm-tool-layout {
+                                grid-template-columns: 1fr !important;
+                                gap: 0.55rem !important;
+                                margin-top: 0.3rem !important;
                             }
 
                             #id-card-merge .idcm-stage-box {
-                                min-height: 360px;
-                                padding: 14px;
+                                height: clamp(225px, 40dvh, 330px) !important;
+                                min-height: 0 !important;
+                                max-height: none !important;
+                                padding: 8px !important;
+                                border-radius: 14px;
+                            }
+
+                            #id-card-merge .bg-controls-panel {
+                                padding: 9px 10px !important;
+                                gap: 7px 8px !important;
+                                border-radius: 14px !important;
+                                display: grid !important;
+                                grid-template-columns: 1fr 1fr !important;
+                                align-items: end;
+                            }
+
+                            #id-card-merge .bg-controls-panel .idcm-span-2 {
+                                grid-column: 1 / -1;
+                            }
+
+                            #id-card-merge .idcm-label {
+                                font-size: 0.64rem;
+                                margin-bottom: 3px;
+                            }
+
+                            #id-card-merge .idcm-slot-pill,
+                            #id-card-merge .idcm-layout-btn,
+                            #id-card-merge .idcm-actions-row .bg-option-btn,
+                            #id-card-merge .custom-select-trigger {
+                                height: 30px !important;
+                                font-size: 0.72rem !important;
+                                padding: 0 6px !important;
+                            }
+
+                            #id-card-merge .idcm-download-stack {
+                                grid-column: 1 / -1;
+                                display: grid !important;
+                                grid-template-columns: 1fr 1fr;
+                                gap: 6px;
+                                margin-top: 0 !important;
+                                padding-top: 6px !important;
+                            }
+
+                            #id-card-merge #idcm-download-pdf,
+                            #id-card-merge .idcm-secondary-dl {
+                                height: 35px !important;
+                                min-height: 35px !important;
+                                font-size: 0.78rem !important;
+                                padding: 0 8px !important;
                             }
 
                             #id-card-merge .idcm-handle {
@@ -8150,26 +8344,34 @@
                                         <label class="idcm-label">Sides</label>
                                         <div class="idcm-slot-pills">
                                             <button type="button" class="idcm-slot-pill" id="idcm-replace-front">
-                                                <i data-lucide="upload" style="width:14px; height:14px;"></i> Front
+                                                <i data-lucide="upload" style="width:13px; height:13px;"></i> Front
                                             </button>
                                             <button type="button" class="idcm-slot-pill" id="idcm-replace-back">
-                                                <i data-lucide="upload" style="width:14px; height:14px;"></i> Back
+                                                <i data-lucide="upload" style="width:13px; height:13px;"></i> Back
                                             </button>
                                         </div>
                                     </div>
 
                                     <div class="control-group">
+                                        <label class="idcm-label">Orientation</label>
+                                        <div class="idcm-layout-grid">
+                                            <button type="button" class="bg-option-btn idcm-layout-btn active" data-idcm-orient="portrait">Portrait</button>
+                                            <button type="button" class="bg-option-btn idcm-layout-btn" data-idcm-orient="landscape">Landscape</button>
+                                        </div>
+                                    </div>
+
+                                    <div class="control-group idcm-span-2">
                                         <label class="idcm-label">Layout</label>
                                         <div class="idcm-layout-grid">
                                             <button type="button" class="bg-option-btn idcm-layout-btn active" data-idcm-layout="vertical">
-                                                <svg width="14" height="16" viewBox="0 0 14 16" fill="none" aria-hidden="true">
+                                                <svg width="13" height="15" viewBox="0 0 14 16" fill="none" aria-hidden="true">
                                                     <rect x="1" y="1" width="12" height="6" rx="1.2" stroke="currentColor" stroke-width="1.5"/>
                                                     <rect x="1" y="9" width="12" height="6" rx="1.2" stroke="currentColor" stroke-width="1.5"/>
                                                 </svg>
                                                 Top &amp; Bottom
                                             </button>
                                             <button type="button" class="bg-option-btn idcm-layout-btn" data-idcm-layout="horizontal">
-                                                <svg width="16" height="14" viewBox="0 0 16 14" fill="none" aria-hidden="true">
+                                                <svg width="15" height="13" viewBox="0 0 16 14" fill="none" aria-hidden="true">
                                                     <rect x="1" y="1" width="6" height="12" rx="1.2" stroke="currentColor" stroke-width="1.5"/>
                                                     <rect x="9" y="1" width="6" height="12" rx="1.2" stroke="currentColor" stroke-width="1.5"/>
                                                 </svg>
@@ -8197,44 +8399,67 @@
                                     </div>
 
                                     <div class="control-group">
-                                        <label class="idcm-label">Orientation</label>
-                                        <div class="idcm-layout-grid">
-                                            <button type="button" class="bg-option-btn idcm-layout-btn active" data-idcm-orient="portrait">Portrait</button>
-                                            <button type="button" class="bg-option-btn idcm-layout-btn" data-idcm-orient="landscape">Landscape</button>
-                                        </div>
-                                    </div>
-
-                                    <div class="control-group">
-                                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
                                             <label class="idcm-label" style="margin-bottom:0;" for="idcm-scale-slider">Size</label>
-                                            <span id="idcm-scale-val" style="font-size:0.78rem; font-weight:600; color:var(--text-primary);">100%</span>
+                                            <span id="idcm-scale-val" style="font-size:0.74rem; font-weight:600; color:var(--text-primary);">100%</span>
                                         </div>
                                         <input type="range" id="idcm-scale-slider" min="30" max="120" value="100" step="1"
                                             style="width:100%; cursor:pointer;">
                                     </div>
 
-                                    <div class="control-group">
+                                    <div class="control-group idcm-span-2">
                                         <label class="idcm-label">Adjust</label>
                                         <div class="idcm-actions-row">
+                                            <button type="button" class="bg-option-btn" id="idcm-crop-btn" title="Crop Selected">
+                                                <i data-lucide="crop" style="width:13px; height:13px;"></i> Crop
+                                            </button>
                                             <button type="button" class="bg-option-btn" id="idcm-rotate-btn" title="Rotate Selected">
-                                                <i data-lucide="rotate-cw" style="width:14px; height:14px;"></i> Rotate
+                                                <i data-lucide="rotate-cw" style="width:13px; height:13px;"></i> Rotate
                                             </button>
                                             <button type="button" class="bg-option-btn" id="idcm-swap-btn" title="Swap Sides">
-                                                <i data-lucide="arrow-left-right" style="width:14px; height:14px;"></i> Swap
+                                                <i data-lucide="arrow-left-right" style="width:13px; height:13px;"></i> Swap
                                             </button>
                                             <button type="button" class="bg-option-btn" id="idcm-reset-btn" title="Reset Layout">
-                                                <i data-lucide="rotate-ccw" style="width:14px; height:14px;"></i> Reset
+                                                <i data-lucide="rotate-ccw" style="width:13px; height:13px;"></i> Reset
                                             </button>
                                         </div>
                                     </div>
 
                                     <div class="idcm-download-stack">
                                         <button type="button" id="idcm-download-pdf" class="primary-btn btn-download-success" style="width:100%; justify-content:center;">
-                                            <i data-lucide="file-text"></i> Download PDF
+                                            <i data-lucide="file-text" style="width:15px; height:15px;"></i> Download PDF
                                         </button>
                                         <button type="button" id="idcm-download-img" class="idcm-secondary-dl">
-                                            <i data-lucide="image" style="width:16px; height:16px;"></i> Download Image
+                                            <i data-lucide="image" style="width:15px; height:15px;"></i> Download Image
                                         </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="idcm-crop-modal" class="idcm-crop-modal hidden" role="dialog" aria-modal="true" aria-labelledby="idcm-crop-title">
+                            <div class="idcm-crop-card">
+                                <div class="idcm-crop-header">
+                                    <h3 id="idcm-crop-title">Crop</h3>
+                                    <button type="button" class="icon-btn" id="idcm-crop-close" aria-label="Close" style="width:30px; height:30px; padding:0;">
+                                        <i data-lucide="x" style="width:16px; height:16px;"></i>
+                                    </button>
+                                </div>
+                                <div class="idcm-crop-stage">
+                                    <img id="idcm-crop-img" alt="">
+                                </div>
+                                <div class="idcm-crop-toolbar">
+                                    <div class="idcm-ratio-pills">
+                                        <button type="button" class="bg-option-btn active" data-idcm-ratio="free">Free</button>
+                                        <button type="button" class="bg-option-btn" data-idcm-ratio="id">ID Card</button>
+                                        <button type="button" class="bg-option-btn" data-idcm-ratio="1">1:1</button>
+                                        <button type="button" class="bg-option-btn" id="idcm-crop-rot" title="Rotate 90°">
+                                            <i data-lucide="rotate-cw" style="width:13px; height:13px;"></i>
+                                        </button>
+                                    </div>
+                                    <div class="idcm-crop-actions">
+                                        <button type="button" class="bg-option-btn" id="idcm-crop-cancel">Cancel</button>
+                                        <button type="button" class="primary-btn" id="idcm-crop-apply" style="margin:0;">Apply</button>
                                     </div>
                                 </div>
                             </div>
@@ -18589,6 +18814,14 @@ Do not include headings, numbering, or explanation. Output only the 4 raw remark
                 sizeOptions: document.getElementById('idcm-size-options'),
                 scaleSlider: document.getElementById('idcm-scale-slider'),
                 scaleVal: document.getElementById('idcm-scale-val'),
+                cropBtn: document.getElementById('idcm-crop-btn'),
+                cropModal: document.getElementById('idcm-crop-modal'),
+                cropTitle: document.getElementById('idcm-crop-title'),
+                cropImg: document.getElementById('idcm-crop-img'),
+                cropClose: document.getElementById('idcm-crop-close'),
+                cropCancel: document.getElementById('idcm-crop-cancel'),
+                cropApply: document.getElementById('idcm-crop-apply'),
+                cropRot: document.getElementById('idcm-crop-rot'),
                 rotateBtn: document.getElementById('idcm-rotate-btn'),
                 swapBtn: document.getElementById('idcm-swap-btn'),
                 resetBtn: document.getElementById('idcm-reset-btn'),
@@ -18600,6 +18833,8 @@ Do not include headings, numbering, or explanation. Output only the 4 raw remark
 
             let dragCtx = null;
             let resizeObserver = null;
+            let cropperInstance = null;
+            let croppingSideKey = null;
 
             function getPageDimsMm() {
                 const base = PAGE_SIZES_MM[state.pageSize] || PAGE_SIZES_MM.a4;
@@ -18783,13 +19018,14 @@ Do not include headings, numbering, or explanation. Output only the 4 raw remark
 
             function updateSheetSize() {
                 const page = getPageDimsMm();
-                const boxW = Math.max(200, el.stageBox.clientWidth - 48);
-                const maxH = window.innerWidth <= 768 ? 480 : 620;
+                const pad = window.innerWidth <= 768 ? 16 : 28;
+                const boxW = Math.max(160, el.stageBox.clientWidth - pad);
+                const boxH = Math.max(180, el.stageBox.clientHeight - pad);
                 const ratio = page.w / page.h;
 
                 let dispW, dispH;
-                if (boxW / maxH > ratio) {
-                    dispH = maxH;
+                if (boxW / boxH > ratio) {
+                    dispH = boxH;
                     dispW = dispH * ratio;
                 } else {
                     dispW = boxW;
@@ -19280,6 +19516,108 @@ Do not include headings, numbering, or explanation. Output only the 4 raw remark
                     el.sizeTrigger.setAttribute('aria-expanded', 'false');
                 }
             });
+
+            // Crop Modal Logic
+            function closeCropModal() {
+                if (cropperInstance) {
+                    cropperInstance.destroy();
+                    cropperInstance = null;
+                }
+                croppingSideKey = null;
+                if (el.cropModal) el.cropModal.classList.add('hidden');
+            }
+
+            function openCropModal() {
+                const targetKey = state.selected || (state.sides.front ? 'front' : (state.sides.back ? 'back' : null));
+                if (!targetKey || !state.sides[targetKey] || typeof Cropper === 'undefined') return;
+                croppingSideKey = targetKey;
+                const side = state.sides[targetKey];
+
+                if (el.cropTitle) {
+                    el.cropTitle.textContent = targetKey === 'front' ? 'Crop Front Side' : 'Crop Back Side';
+                }
+
+                // Reset ratio button UI to Free
+                el.cropModal.querySelectorAll('[data-idcm-ratio]').forEach(b => {
+                    b.classList.toggle('active', b.getAttribute('data-idcm-ratio') === 'free');
+                });
+
+                el.cropImg.src = side.url;
+                el.cropModal.classList.remove('hidden');
+
+                if (window.lucide && typeof lucide.createIcons === 'function') {
+                    lucide.createIcons({ root: el.cropModal });
+                }
+
+                if (cropperInstance) {
+                    cropperInstance.destroy();
+                    cropperInstance = null;
+                }
+
+                cropperInstance = new Cropper(el.cropImg, {
+                    viewMode: 1,
+                    dragMode: 'move',
+                    autoCropArea: 0.92,
+                    restore: false,
+                    guides: true,
+                    center: true,
+                    highlight: false,
+                    cropBoxMovable: true,
+                    cropBoxResizable: true,
+                    background: false,
+                    responsive: true,
+                    ready() {
+                        if (side.rotation) {
+                            cropperInstance.rotateTo(side.rotation);
+                        }
+                    }
+                });
+            }
+
+            if (el.cropBtn) el.cropBtn.addEventListener('click', openCropModal);
+            if (el.cropClose) el.cropClose.addEventListener('click', closeCropModal);
+            if (el.cropCancel) el.cropCancel.addEventListener('click', closeCropModal);
+            if (el.cropModal) {
+                el.cropModal.addEventListener('click', (e) => {
+                    if (e.target === el.cropModal) closeCropModal();
+                });
+                el.cropModal.querySelectorAll('[data-idcm-ratio]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        el.cropModal.querySelectorAll('[data-idcm-ratio]').forEach(b => b.classList.toggle('active', b === btn));
+                        if (!cropperInstance) return;
+                        const val = btn.getAttribute('data-idcm-ratio');
+                        if (val === 'free') cropperInstance.setAspectRatio(NaN);
+                        else if (val === 'id') cropperInstance.setAspectRatio(85.6 / 54);
+                        else cropperInstance.setAspectRatio(Number(val));
+                    });
+                });
+            }
+            if (el.cropRot) {
+                el.cropRot.addEventListener('click', () => {
+                    if (cropperInstance) cropperInstance.rotate(90);
+                });
+            }
+            if (el.cropApply) {
+                el.cropApply.addEventListener('click', async () => {
+                    if (!cropperInstance || !croppingSideKey) return;
+                    const key = croppingSideKey;
+                    const canvas = cropperInstance.getCroppedCanvas({
+                        maxWidth: 1800,
+                        maxHeight: 1800,
+                        fillColor: '#ffffff',
+                        imageSmoothingEnabled: true,
+                        imageSmoothingQuality: 'high'
+                    });
+                    if (!canvas) return;
+                    const croppedUrl = canvas.toDataURL('image/jpeg', 0.92);
+                    const croppedSide = await createSideFromUrl(croppedUrl);
+                    state.sides[key] = croppedSide;
+                    state.selected = key;
+                    computeSmartSlotLayout(key);
+                    closeCropModal();
+                    updateUI();
+                });
+            }
 
             // Quick Actions
             el.rotateBtn.addEventListener('click', () => {
